@@ -313,6 +313,120 @@
       "projectBasedFit": "Best for a defined scope and deadline",
       "staffAugFit": "Best for filling skill gaps fast"
     },
+    "estimator": {
+      "eyebrow": "Estimate",
+      "title": "Ballpark your project",
+      "subtitle": "Pick what you need and see a price range in seconds. The exact quote comes after a short call.",
+      "modeLegend": "What do you need?",
+      "modes": {
+        "project": "A site or an app",
+        "team": "Hire developers"
+      },
+      "steps": {
+        "type": "What are we building?",
+        "size": "How big is it?",
+        "addons": "What else does it need?",
+        "pace": "How soon?",
+        "developers": "How many developers?",
+        "months": "For how long?"
+      },
+      "types": {
+        "landing": {
+          "title": "Landing page or business card site",
+          "hint": "A page about you with a “Get in touch” button. E.g. a car repair shop, a salon, a law firm"
+        },
+        "catalog": {
+          "title": "Catalog or online store",
+          "hint": "Products with photos, filters, an inquiry form or a cart. E.g. car sales, furniture, clothing"
+        },
+        "webApp": {
+          "title": "Online service with accounts",
+          "hint": "Customers sign up and do things in their account. E.g. booking appointments, car rental"
+        },
+        "mobile": {
+          "title": "Mobile app",
+          "hint": "An app for iPhone and Android. E.g. delivery, a loyalty card"
+        }
+      },
+      "sizes": {
+        "s": {
+          "title": "Simple",
+          "hint": "A few pages, all standard"
+        },
+        "m": {
+          "title": "Medium",
+          "hint": "More sections and features — like most businesses"
+        },
+        "l": {
+          "title": "Large",
+          "hint": "Many sections, roles and complex logic"
+        }
+      },
+      "addons": {
+        "design": {
+          "title": "Custom design",
+          "hint": "Made for your brand, not a ready-made template"
+        },
+        "admin": {
+          "title": "Admin panel",
+          "hint": "Add products, prices and texts yourself — no developer needed"
+        },
+        "payments": {
+          "title": "Online payments",
+          "hint": "Card, Apple Pay or Google Pay"
+        },
+        "integrations": {
+          "title": "Connect your other tools",
+          "hint": "CRM, delivery services, Telegram notifications"
+        },
+        "ai": {
+          "title": "AI assistant",
+          "hint": "A chat that answers your customers around the clock"
+        },
+        "i18n": {
+          "title": "Multiple languages",
+          "hint": "E.g. English and Ukrainian"
+        }
+      },
+      "noAddons": "None",
+      "paces": {
+        "standard": {
+          "title": "Standard",
+          "hint": "Steady pace, best value"
+        },
+        "fast": {
+          "title": "Faster",
+          "hint": "Bigger team, higher cost"
+        }
+      },
+      "summary": {
+        "type": "Type",
+        "size": "Size",
+        "addons": "Add-ons",
+        "pace": "Pace",
+        "developers": "Developers",
+        "months": "Duration"
+      },
+      "monthsValue": "{count, plural, one {# month} other {# months}}",
+      "result": {
+        "label": "Ballpark estimate",
+        "range": "{min} – {max}",
+        "monthly": "{range} / month",
+        "total": "{range} over {months}",
+        "weeks": "{min}–{max} weeks",
+        "team": "{count, plural, one {# person} other {# people}} on the team",
+        "engagement": "Recommended model",
+        "disclaimer": "A rough range based on similar projects, not a quote. We confirm scope and price after a short call."
+      },
+      "cta": "Get an exact quote",
+      "prefill": {
+        "projectSubject": "Estimate: {type}, {size}",
+        "teamSubject": "Estimate: {count, plural, one {# developer} other {# developers}}",
+        "intro": "Hi! I used the estimator on your site:",
+        "estimateLabel": "Estimate",
+        "outro": "A bit about the project:"
+      }
+    },
     "faq": {
       "eyebrow": "Questions",
       "title": "Frequently Asked Questions",

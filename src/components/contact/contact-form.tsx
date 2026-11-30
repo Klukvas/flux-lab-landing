@@ -9,7 +9,13 @@ import { trackFormSubmitted } from "@/lib/analytics";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
-export function ContactForm() {
+interface ContactFormProps {
+  /** Starting text, e.g. from the services estimator; the visitor can still edit it. */
+  readonly defaultSubject?: string;
+  readonly defaultMessage?: string;
+}
+
+export function ContactForm({ defaultSubject, defaultMessage }: ContactFormProps = {}) {
   const t = useTranslations("contact.form");
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -82,6 +88,7 @@ export function ContactForm() {
         id="subject"
         name="subject"
         label={t("subject")}
+        defaultValue={defaultSubject}
         error={errors.subject}
         required
       />
@@ -89,7 +96,8 @@ export function ContactForm() {
         id="message"
         name="message"
         label={t("message")}
-        rows={5}
+        rows={defaultMessage ? 10 : 5}
+        defaultValue={defaultMessage}
         error={errors.message}
         required
       />
