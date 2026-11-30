@@ -16,7 +16,7 @@ export async function FAQ() {
     <section className="py-24">
       <Container>
         <Reveal>
-          <SectionHeading eyebrow={`03 · ${t("eyebrow")}`} title={t("title")} />
+          <SectionHeading eyebrow={`04 · ${t("eyebrow")}`} title={t("title")} />
         </Reveal>
         <RevealGroup className="mx-auto max-w-3xl space-y-4">
           {FAQ_ITEMS.map((item) => (

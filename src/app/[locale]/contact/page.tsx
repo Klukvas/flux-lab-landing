@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container, SectionHeading, RevealGroup, RevealItem } from "@/components/ui";
 import { ContactForm } from "@/components/contact/contact-form";
+import { EstimateContactForm } from "@/components/contact/estimate-contact-form";
 import { ContactInfo } from "@/components/contact/contact-info";
 import { generatePageMetadata } from "@/lib/metadata";
 
@@ -35,7 +37,11 @@ export default async function ContactPage({
         <SectionHeading as="h1" title={t("title")} subtitle={t("subtitle")} />
         <RevealGroup className="grid gap-12 lg:grid-cols-2" staggerSeconds={0.12}>
           <RevealItem>
-            <ContactForm />
+            {/* Reading the query keeps the page static: the plain form ships in the HTML,
+                and the estimator's choices fill it in once the client takes over. */}
+            <Suspense fallback={<ContactForm />}>
+              <EstimateContactForm />
+            </Suspense>
           </RevealItem>
           <RevealItem>
             <ContactInfo />

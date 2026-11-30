@@ -5,6 +5,7 @@ import { ServiceCard } from "@/components/services/service-card";
 import { Playbook } from "@/components/home/playbook";
 import { EngagementModels } from "@/components/services/engagement-models";
 import { FAQ } from "@/components/services/faq";
+import { EstimatorSection } from "@/components/services/estimator/estimator-section";
 import { FaqJsonLd } from "@/components/seo/faq-json-ld";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { ServicesJsonLd } from "@/components/seo/services-json-ld";
@@ -72,6 +73,7 @@ export default async function ServicesPage({
         eyebrow={`02 · ${t("process.eyebrow")}`}
         title={t("process.title")}
       />
+      <EstimatorSection index="03" />
       <FAQ />
       <CtaPanel />
     </>
