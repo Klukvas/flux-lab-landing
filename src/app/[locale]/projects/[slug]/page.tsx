@@ -3,6 +3,7 @@ import { getPricingCopy } from "@/components/projects/autoflow-pricing/copy";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getProjectBySlug, getProjectSlugs } from "@/data/projects";
+import { localizeScreenshot } from "@/lib/localized-screenshot";
 import { generatePageMetadata } from "@/lib/metadata";
 import { locales } from "@/i18n/config";
 import type {
@@ -95,7 +96,8 @@ export default async function ProjectDetailPage({
   // Localize screenshots
   const scrKey = `${p}Screenshots`;
   const localizedScreenshots: ProjectScreenshot[] = project.screenshots.map(
-    (screenshot, idx) => {
+    (original, idx) => {
+      const screenshot = localizeScreenshot(original, locale);
       const hasIt = t.has(`${scrKey}.${idx}` as Parameters<typeof t>[0]);
       if (!hasIt) return screenshot;
 
