@@ -37,6 +37,8 @@
 @media (max-width: 767px) { .section { --pricing-muted: var(--gray-500); padding: 48px 0; } .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; } .summary { padding: 20px; } .choice { padding: 16px; } .quote dd { font-size: 16px; } }
 
 :global(.dark) .section { --pricing-muted: #b2afbf; }
+:global(.dark) a.action { background-color: var(--brand-dark); }
+:global(.dark) a.action:hover { background-color: var(--brand-dim); }
 :global(.dark) .eyebrow, :global(.dark) .included li span { color: #a89dff; }
 .skeleton { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; }
 .skeleton > div { min-height: 700px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-card); }
