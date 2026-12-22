@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { buttonStyles } from "@/components/ui/button";
 import {
   AUTOFLOW_PRICES, DEFAULT_AUTOFLOW_SELECTION, autoFlowParams, autoFlowQuote,
-  autoFlowSharePath, parseAutoFlowSelection, type AutoFlowSelection,
+  autoFlowSharePath, formatAutoFlowAmount, parseAutoFlowSelection, type AutoFlowSelection,
 } from "@/lib/autoflow-pricing";
 import { getPricingCopy } from "./copy";
 import styles from "./pricing.module.css";
@@ -19,7 +19,7 @@ export function AutoFlowPricing() {
   const quote = autoFlowQuote(selection);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
   const shareUrl = `https://flux-lab.dev${autoFlowSharePath(locale, selection)}`;
-  const money = (amount: number) => new Intl.NumberFormat(locale === "en" ? "en-US" : "uk-UA").format(amount);
+  const money = (amount: number) => formatAutoFlowAmount(locale, amount);
 
   function updateSelection(next: AutoFlowSelection) {
     const query = autoFlowParams(next);

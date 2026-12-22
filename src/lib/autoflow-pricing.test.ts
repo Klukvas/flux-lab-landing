@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { autoFlowParams, autoFlowQuote, autoFlowSharePath, DEFAULT_AUTOFLOW_SELECTION, parseAutoFlowSelection } from "./autoflow-pricing";
+import { autoFlowParams, autoFlowQuote, autoFlowSharePath, DEFAULT_AUTOFLOW_SELECTION, formatAutoFlowAmount, parseAutoFlowSelection } from "./autoflow-pricing";
 import { autoFlowContactMessage } from "@/components/projects/autoflow-pricing/summary";
 
 describe("AutoFlow pricing", () => {
@@ -34,10 +34,26 @@ describe("AutoFlow pricing", () => {
   it("prefills choices, prepaid amount, CRM exclusion and reconstructable URL", () => {
     const message = autoFlowContactMessage("en", { plan: "subscription", design: "custom", crm: "1" });
     expect(message).toContain("$180");
-    expect(message).toContain("$60/mo");
-    expect(message).toContain("10000 UAH");
+    expect(message).toContain("Payment plan: No setup fee");
+    expect(message).toContain("Subscription: $60/mo, from month 4");
+    expect(message).toContain("Custom design: ≈ 10,000 UAH");
     expect(message).toContain("CRM is excluded");
     expect(message).toContain("af=1&plan=subscription&design=custom&crm=1#pricing");
     expect(message).not.toContain("$300");
+    expect(message).not.toMatch(/^\d\./m);
+  });
+  it("states the launch price once, with the standard price beside it", () => {
+    const message = autoFlowContactMessage("en", { plan: "launch", design: "ready", crm: "0" });
+    expect(message).toContain("Launch: $300 (early-client price, standard $500)");
+    expect(message.match(/\$300/g)).toHaveLength(1);
+    expect(message).toContain("Hosting and updates: 1,500 UAH/mo");
+    expect(message).toContain("Ready-made design included");
+    expect(message).not.toContain("CRM");
+  });
+  it("groups Ukrainian amounts the way the page shows them", () => {
+    const message = autoFlowContactMessage("uk", { plan: "launch", design: "custom", crm: "0" });
+    expect(message).toContain("Спосіб оплати: Запуск + хостинг");
+    expect(message).toContain(`≈ ${formatAutoFlowAmount("uk", 10000)} UAH`);
+    expect(message).not.toContain("10000");
   });
 });

@@ -44,6 +44,11 @@ export function autoFlowQuote(selection: AutoFlowSelection) {
   };
 }
 
+/** Same grouping the estimate shows on the page: 1,500 in English, 1 500 in Ukrainian. */
+export function formatAutoFlowAmount(locale: string, amount: number): string {
+  return new Intl.NumberFormat(locale === "en" ? "en-US" : "uk-UA").format(amount);
+}
+
 export function autoFlowSharePath(locale: string, selection: AutoFlowSelection): string {
   const safeLocale = locale === "en" ? "en" : "uk";
   return `/${safeLocale}/projects/autoflow?${autoFlowParams(selection)}#pricing`;
