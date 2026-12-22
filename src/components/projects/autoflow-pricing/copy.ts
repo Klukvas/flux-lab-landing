@@ -1,0 +1,33 @@
+export const pricingCopy = {
+  uk: {
+    eyebrow: "AUTOFLOW / ВАРТІСТЬ", title: "Ваш автосалон. Ваш сайт.",
+    intro: "Оберіть спосіб запуску й потрібні доповнення. Базова комплектація вже включена в обидва варіанти.",
+    included: "У базовому запуску", includes: ["Ваш логотип і кольори, один із готових дизайнів", "Домен і початкове завантаження ваших авто", "Каталог, заявки в Telegram та адмінпанель"],
+    plan: "1. Спосіб оплати", launch: "Запуск + хостинг", subscription: "Без стартового платежу", once: "разово", month: "міс",
+    promo: "Ціна запуску для перших клієнтів — $300. Стандартна — $500. Доступність пропозиції підтвердимо особисто.",
+    launchDescription: "Далі 1 500 грн/міс за хостинг та оновлення платформи.",
+    subscriptionDescription: "Перші 3 місяці передоплатою — $180, далі помісячно.",
+    options: "2. Доповнення", design: "Індивідуальний дизайн", designDescription: "Дизайн із нуля під ваш бренд замість готового варіанта.",
+    crm: "Інтеграція з вашою CRM", crmDescription: "Узгодимо CRM, обсяг даних та вартість окремо.", request: "За запитом", approximate: "≈",
+    summary: "Ваш розрахунок", upfront: "До запуску", launchCost: "Запуск", prepaid: "Передоплата за 3 місяці", custom: "Дизайн · орієнтовно", includedDesign: "Готовий дизайн включено", recurring: "Регулярні витрати", hosting: "Хостинг та оновлення", subscriptionCost: "Підписка", then: "з 4-го місяця", firstMonth: "Хостинг оплачується з першого місяця.", crmExcluded: "CRM не включена в розрахунок — потрібна окрема оцінка.",
+    conditions: "Це попередній розрахунок. Остаточну комплектацію й вартість підтвердимо до початку роботи. Платні ШІ та сторонні сервіси оплачуються окремо за використанням і не включені в розрахунок.",
+    ownership: "За підпискою домен і хостинг залишаються у студії. При неоплаті сайт призупиняється.",
+    share: "Поділитися розрахунком", copied: "Посилання скопійовано", copyFailed: "Скопіюйте посилання нижче вручну.", shareLabel: "Посилання на ваш вибір", contact: "Обговорити запуск", reset: "Скинути вибір", subject: "Запуск AutoFlow", messageIntro: "Хочу обговорити запуск AutoFlow для мого автосалону.", nav: "Вартість",
+  },
+  en: {
+    eyebrow: "AUTOFLOW / PRICING", title: "Your dealership. Your website.",
+    intro: "Choose a launch plan and the extras you need. Both plans include the same core setup.",
+    included: "Included in your launch", includes: ["Your logo and colors, one of the ready-made designs", "Domain and initial upload of your cars", "Catalog, Telegram inquiries and an admin panel"],
+    plan: "1. Payment plan", launch: "Launch + hosting", subscription: "No setup fee", once: "one-time", month: "mo",
+    promo: "Launch for early clients: $300. Standard launch: $500. We will confirm offer availability personally.",
+    launchDescription: "Then UAH 1,500/mo for hosting and platform updates.",
+    subscriptionDescription: "First 3 months prepaid — $180, then billed monthly.",
+    options: "2. Extras", design: "Custom design", designDescription: "A design created for your brand instead of a ready-made option.",
+    crm: "Your CRM integration", crmDescription: "We will scope the CRM, data and price separately.", request: "On request", approximate: "≈",
+    summary: "Your estimate", upfront: "Before launch", launchCost: "Launch", prepaid: "3-month prepayment", custom: "Design · approximate", includedDesign: "Ready-made design included", recurring: "Recurring costs", hosting: "Hosting and updates", subscriptionCost: "Subscription", then: "from month 4", firstMonth: "Hosting is billed from the first month.", crmExcluded: "CRM is excluded from this estimate and needs a separate quote.",
+    conditions: "This is a preliminary estimate. We will confirm the final scope and price before work begins. Paid AI and third-party services are charged separately by usage and excluded from this estimate.",
+    ownership: "On subscription, the domain and hosting remain with the studio. The site is paused if unpaid.",
+    share: "Share estimate", copied: "Link copied", copyFailed: "Copy the link below manually.", shareLabel: "Link to your selection", contact: "Discuss launch", reset: "Reset choices", subject: "AutoFlow launch", messageIntro: "I would like to discuss launching AutoFlow for my dealership.", nav: "Pricing",
+  },
+} as const;
+export function getPricingCopy(locale: string) { return pricingCopy[locale === "en" ? "en" : "uk"]; }

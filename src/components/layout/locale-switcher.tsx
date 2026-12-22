@@ -10,7 +10,9 @@ export function LocaleSwitcher() {
   const pathname = usePathname();
 
   function handleLocaleChange(newLocale: Locale) {
-    router.replace(pathname, { locale: newLocale });
+    const suffix = pathname === "/projects/autoflow" || (pathname === "/contact" && new URLSearchParams(window.location.search).get("af") === "1")
+      ? `${window.location.search}${window.location.hash}` : "";
+    router.replace(`${pathname}${suffix}`, { locale: newLocale });
   }
 
   const otherLocale = locales.find((l) => l !== locale) as Locale;

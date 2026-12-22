@@ -1,3 +1,5 @@
+import { AutoFlowPricingSection } from "@/components/projects/autoflow-pricing/section";
+import { getPricingCopy } from "@/components/projects/autoflow-pricing/copy";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getProjectBySlug, getProjectSlugs } from "@/data/projects";
@@ -146,6 +148,7 @@ export default async function ProjectDetailPage({
   // Only sections that render get a link, in the order they appear on the page.
   const sections: SectionLink[] = [
     { id: "overview", label: t("overview") },
+    ...(slug === "autoflow" ? [{ id: "pricing", label: getPricingCopy(locale).nav }] : []),
     ...(localizedScreenshots.length > 0
       ? [{ id: "screenshots", label: t("screenshots") }]
       : []),
@@ -198,6 +201,7 @@ export default async function ProjectDetailPage({
         targetAudienceLabel={t("targetAudience")}
         launchedLabel={t("launched")}
       />
+      {slug === "autoflow" && <AutoFlowPricingSection locale={locale} />}
       {localizedScreenshots.length > 0 && (
         <ProjectShowcase
           screenshots={localizedScreenshots}
