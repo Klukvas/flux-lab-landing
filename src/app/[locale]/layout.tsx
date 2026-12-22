@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Syne, DM_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
@@ -20,19 +19,13 @@ import {
   TrafficSourceRecorder,
 } from "@/components/analytics";
 import { isAnalyticsEnabled } from "@/lib/analytics";
+// Fonts are self-hosted: next/font/google fetches Google's CSS at build time, and
+// Google sometimes answers with /l/font?kit=…&skey=… URLs that next/font cannot
+// parse (vercel/next.js#99114), which fails the production build.
+import "@fontsource-variable/syne";
+import "@fontsource/dm-mono/400.css";
+import "@fontsource/dm-mono/500.css";
 import "../globals.css";
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["700", "800"],
-});
-
-const dmMono = DM_Mono({
-  variable: "--font-dm-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -106,7 +99,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`${syne.variable} ${dmMono.variable} antialiased`}>
+      <body className="antialiased">
         <MotionProvider>
           <NextIntlClientProvider locale={locale} messages={messages}>
             {/* Dark is the brand's default; visitors who prefer light switch with the toggle. */}

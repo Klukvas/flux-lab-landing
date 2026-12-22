@@ -6,8 +6,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-syne);
-  --font-mono: var(--font-dm-mono);
+  --font-sans: "Syne Variable", sans-serif;
+  --font-mono: "DM Mono", monospace;
 
   /* Gray ramp — maps Tailwind gray-* utilities to our violet-tinted CSS vars */
   --color-gray-50: var(--gray-50);
