@@ -653,6 +653,9 @@ export const projects: readonly Project[] = [
     screenshots: [
       {
         src: "/images/projects/autoflow_v2_01_home.webp",
+        srcByLocale: {
+          en: "/images/projects/autoflow_v2_01_home_en.webp",
+        },
         title: "The Dealer's Own Storefront",
         description:
           "The home page opens on a full-screen photo of the latest published car, with its name and price, and a single action: choose a car in the catalog. The logo, name, tagline and contacts come from the site settings, so each client's copy looks like their own brand.",
@@ -665,6 +668,9 @@ export const projects: readonly Project[] = [
       },
       {
         src: "/images/projects/autoflow_v2_02_in_stock.webp",
+        srcByLocale: {
+          en: "/images/projects/autoflow_v2_02_in_stock_en.webp",
+        },
         title: "Cars in Stock",
         description:
           "The latest published cars appear on the home page as cards with the essentials a buyer scans for: year, mileage, city and price.",
@@ -677,6 +683,9 @@ export const projects: readonly Project[] = [
       },
       {
         src: "/images/projects/autoflow_v2_03_catalog.webp",
+        srcByLocale: {
+          en: "/images/projects/autoflow_v2_03_catalog_en.webp",
+        },
         title: "Catalog with Filters",
         description:
           "The catalog shows how many cars match the request and narrows them down with a sidebar of filters. Make logos above the grid act as one-tap shortcuts.",
@@ -689,6 +698,9 @@ export const projects: readonly Project[] = [
       },
       {
         src: "/images/projects/autoflow_v2_04_listing.webp",
+        srcByLocale: {
+          en: "/images/projects/autoflow_v2_04_listing_en.webp",
+        },
         title: "Car Detail Page",
         description:
           "Each car gets a page with a full-screen gallery, availability status, view count and a price card with the actions that turn a visitor into a lead.",
@@ -701,6 +713,9 @@ export const projects: readonly Project[] = [
       },
       {
         src: "/images/projects/autoflow_v2_05_credit.webp",
+        srcByLocale: {
+          en: "/images/projects/autoflow_v2_05_credit_en.webp",
+        },
         title: "Credit Calculator",
         description:
           "Below the specs, options and description, buyers estimate a monthly payment by picking a down payment and a term. The estimate uses an indicative rate, and the page says the partner bank sets the final terms.",
@@ -713,6 +728,9 @@ export const projects: readonly Project[] = [
       },
       {
         src: "/images/projects/autoflow_v2_06_lead_form.webp",
+        srcByLocale: {
+          en: "/images/projects/autoflow_v2_06_lead_form_en.webp",
+        },
         title: "Lead Form",
         description:
           "The contacts page combines showroom details and opening hours with a request form. Every request lands in the admin panel, and managers can also get it in their Telegram chat.",
@@ -725,6 +743,9 @@ export const projects: readonly Project[] = [
       },
       {
         src: "/images/projects/autoflow_v2_07_compare.webp",
+        srcByLocale: {
+          en: "/images/projects/autoflow_v2_07_compare_en.webp",
+        },
         title: "Car Comparison",
         description:
           "Buyers add up to three cars from any card and see them side by side, with price, year, mileage, engine, power and the other specs in rows. Where a spec has a clear winner, such as price or mileage, the best car gets a tick, and one request sends the whole shortlist to a manager.",
@@ -737,6 +758,9 @@ export const projects: readonly Project[] = [
       },
       {
         src: "/images/projects/autoflow_v2_08_tariffs.webp",
+        srcByLocale: {
+          en: "/images/projects/autoflow_v2_08_tariffs_en.webp",
+        },
         title: "Placement Tariffs",
         description:
           "For owners who sell by themselves, the dealer offers paid placement in its own channels, and buyers call the owner directly. Each tariff card shows the price in hryvnias, the channels it covers and what's included, and a tariff can be marked as popular.",
@@ -749,6 +773,9 @@ export const projects: readonly Project[] = [
       },
       {
         src: "/images/projects/autoflow_v2_09_consignment.webp",
+        srcByLocale: {
+          en: "/images/projects/autoflow_v2_09_consignment_en.webp",
+        },
         title: "Consignment Sale",
         description:
           "Owners who would rather not deal with buyers hand the sale to the dealer: photos, the listing, calls and viewings are on the dealer, and the commission comes only after the sale. The request form takes the car's details and a phone number, with consignment or a tariff picked at the top.",

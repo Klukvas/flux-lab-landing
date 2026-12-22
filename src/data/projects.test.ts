@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import uk from "@/i18n/messages/uk.json";
+import { localizeScreenshot } from "@/lib/localized-screenshot";
 import {
   getAllProjects,
   getFeaturedProjects,
@@ -91,9 +92,26 @@ describe("screenshots", () => {
   it("points every screenshot at an image that ships in public/", () => {
     for (const project of getAllProjects()) {
       for (const screenshot of project.screenshots) {
-        const file = path.join(process.cwd(), "public", screenshot.src);
-        expect(existsSync(file), screenshot.src).toBe(true);
+        const sources = [
+          screenshot.src,
+          ...Object.values(screenshot.srcByLocale ?? {}),
+        ];
+        for (const src of sources) {
+          const file = path.join(process.cwd(), "public", src);
+          expect(existsSync(file), src).toBe(true);
+        }
       }
+    }
+  });
+
+  it("uses English AutoFlow images for en and the originals for uk", () => {
+    const project = getAllProjects().find((p) => p.slug === "autoflow");
+    expect(project?.screenshots).toHaveLength(9);
+    for (const screenshot of project?.screenshots ?? []) {
+      const english = localizeScreenshot(screenshot, "en");
+      expect(english.src).toBe(screenshot.src.replace(/\.webp$/, "_en.webp"));
+      expect(english).not.toHaveProperty("srcByLocale");
+      expect(localizeScreenshot(screenshot, "uk").src).toBe(screenshot.src);
     }
   });
 

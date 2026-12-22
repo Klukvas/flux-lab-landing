@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 export type ProjectStatus =
   "active" | "beta" | "coming-soon" | "in-development" | "archived";
 
@@ -19,6 +21,8 @@ export interface ProjectHighlight {
 
 export interface ProjectScreenshot {
   readonly src: string;
+  /** Same screen in another language. Falls back to `src` for unlisted locales. */
+  readonly srcByLocale?: Partial<Record<Locale, string>>;
   /** Same screen in the dark theme; shown instead of `src` while the site is dark. */
   readonly srcDark?: string;
   readonly title: string;
