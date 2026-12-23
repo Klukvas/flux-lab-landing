@@ -1,4 +1,5 @@
 import type { Project } from "@/types";
+import { AUTOFLOW_PRICES } from "@/lib/autoflow-pricing";
 import { autoflowDesigns } from "./autoflow-designs";
 import { portfolioAdditions } from "./portfolio-additions";
 
@@ -179,6 +180,11 @@ export const projects: readonly Project[] = [
     featured: true,
     stats: { users: 1400, companies: 90 },
     launchDate: "2026-09",
+    applicationCategory: "BusinessApplication",
+    offers: [
+      { name: "Basic", priceUsd: 39 },
+      { name: "Complete", priceUsd: 87 },
+    ],
   },
   {
     slug: "washflow",
@@ -355,6 +361,7 @@ export const projects: readonly Project[] = [
     featured: true,
     stats: { users: 8700, companies: 120 },
     launchDate: "2024-05",
+    applicationCategory: "BusinessApplication",
   },
   {
     slug: "jobber",
@@ -571,6 +578,7 @@ export const projects: readonly Project[] = [
     featured: true,
     stats: { users: 15300, companies: 210 },
     launchDate: "2025-01",
+    applicationCategory: "BusinessApplication",
   },
   {
     slug: "autoflow",
@@ -806,6 +814,10 @@ export const projects: readonly Project[] = [
     url: "https://autos-sale.com",
     featured: false,
     launchDate: "2026-07",
+    offers: [
+      { name: "Launch", priceUsd: AUTOFLOW_PRICES.launchUsd },
+      { name: "Subscription", priceUsd: AUTOFLOW_PRICES.subscriptionUsd, isMonthly: true },
+    ],
   },
   ...portfolioAdditions,
 ] as const;

@@ -132,7 +132,7 @@ export function ApplicationForm({ defaultPosition }: ApplicationFormProps) {
           className="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 file:mr-3 file:rounded-md file:border-0 file:bg-brand file:px-3 file:py-1 file:text-sm file:font-medium file:text-white hover:file:bg-brand-dark dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100"
         />
         {errors.resume && (
-          <p className="text-sm text-red-500">{errors.resume}</p>
+          <p className="text-sm text-error">{errors.resume}</p>
         )}
       </div>
       <Textarea
@@ -155,7 +155,7 @@ export function ApplicationForm({ defaultPosition }: ApplicationFormProps) {
         <span>{t("marketingConsent")}</span>
       </label>
       {status === "error" && (
-        <p className="text-sm text-red-500">{t("error")}</p>
+        <p className="text-sm text-error">{t("error")}</p>
       )}
       <Button type="submit" disabled={status === "sending"}>
         {status === "sending" ? t("sending") : t("submit")}

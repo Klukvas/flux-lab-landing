@@ -87,6 +87,7 @@ export const portfolioAdditions: readonly Project[] = [
     url: "https://receiptmaster.org",
     featured: false,
     launchDate: "",
+    applicationCategory: "BusinessApplication",
   },
   {
     slug: "lifespan",
@@ -131,6 +132,7 @@ export const portfolioAdditions: readonly Project[] = [
     icon: "LI",
     featured: false,
     launchDate: "",
+    applicationCategory: "LifestyleApplication",
   },
   {
     slug: "fluxkit",

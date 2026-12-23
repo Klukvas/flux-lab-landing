@@ -25,6 +25,9 @@ import { isAnalyticsEnabled } from "@/lib/analytics";
 import "@fontsource-variable/syne";
 import "@fontsource/dm-mono/400.css";
 import "@fontsource/dm-mono/500.css";
+// DM Mono has no Cyrillic; Plex Mono covers it, and unicode-range keeps it off en pages.
+import "@fontsource/ibm-plex-mono/cyrillic-400.css";
+import "@fontsource/ibm-plex-mono/cyrillic-500.css";
 import "../globals.css";
 
 export const metadata: Metadata = {

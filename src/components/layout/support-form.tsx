@@ -37,7 +37,7 @@ export function SupportForm({ status, errors, onSubmit }: SupportFormProps) {
           className={FIELD_CLASS}
         />
         {errors.email && (
-          <p className="text-xs text-red-500">{errors.email}</p>
+          <p className="text-xs text-error">{errors.email}</p>
         )}
       </div>
       <div className="space-y-1">
@@ -50,7 +50,7 @@ export function SupportForm({ status, errors, onSubmit }: SupportFormProps) {
           className={FIELD_CLASS}
         />
         {errors.subject && (
-          <p className="text-xs text-red-500">{errors.subject}</p>
+          <p className="text-xs text-error">{errors.subject}</p>
         )}
       </div>
       <div className="space-y-1">
@@ -64,11 +64,11 @@ export function SupportForm({ status, errors, onSubmit }: SupportFormProps) {
           className={FIELD_CLASS}
         />
         {errors.message && (
-          <p className="text-xs text-red-500">{errors.message}</p>
+          <p className="text-xs text-error">{errors.message}</p>
         )}
       </div>
       {status === "error" && (
-        <p role="alert" className="text-xs text-red-500">
+        <p role="alert" className="text-xs text-error">
           {t("error")}
         </p>
       )}

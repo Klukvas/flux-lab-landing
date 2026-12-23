@@ -5,6 +5,8 @@ export const SITE_DESCRIPTION =
 
 export const CONTACT_EMAIL = "hello@flux-lab.dev";
 export const CONTACT_LOCATION = "Kyiv, Ukraine";
+/** ISO 3166-1 alpha-2, the form schema.org addressCountry expects. */
+export const CONTACT_COUNTRY_CODE = "UA";
 
 export type SocialNetwork = "github" | "linkedin" | "twitter";
 
