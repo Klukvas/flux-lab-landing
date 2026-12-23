@@ -52,7 +52,7 @@ export function MobileNav({ isOpen, onOpenChange }: MobileNavProps) {
         type="button"
         onClick={() => onOpenChange(!isOpen)}
         className="pressable rounded-md p-2 text-gray-500 hover:text-foreground dark:text-gray-400 dark:hover:text-foreground"
-        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-label={t(isOpen ? "closeMenu" : "openMenu")}
         aria-expanded={isOpen}
         aria-controls={SHEET_ID}
       >

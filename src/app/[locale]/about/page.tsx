@@ -10,7 +10,7 @@ import {
 import { TrackRecordTimeline } from "@/components/about/track-record-timeline";
 import { CtaPanel } from "@/components/layout/cta-panel";
 import { timelineEvents } from "@/data/team";
-import { STATS } from "@/lib/constants";
+import { FOUNDED_YEAR, STATS } from "@/lib/constants";
 import { generatePageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -64,7 +64,7 @@ export default async function AboutPage({
   const stats = [
     { value: STATS.users, label: t("stats.users") },
     { value: STATS.companies, label: t("stats.companies") },
-    { value: STATS.experience, label: t("stats.years") },
+    { value: FOUNDED_YEAR, label: t("stats.founded"), isYear: true },
   ];
 
   return (
@@ -95,7 +95,7 @@ export default async function AboutPage({
                     className="flex items-center gap-4 rounded-xl border border-gray-200 bg-white px-6 py-4 dark:border-gray-800 dark:bg-gray-950"
                   >
                     <span className="text-3xl font-bold text-brand">
-                      <CountUp value={stat.value} />
+                      {stat.isYear ? stat.value : <CountUp value={stat.value} />}
                     </span>
                     <span className="text-sm text-gray-500 dark:text-gray-400">
                       {stat.label}

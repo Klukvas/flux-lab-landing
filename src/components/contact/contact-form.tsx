@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button, Input, Textarea } from "@/components/ui";
 import { FormSuccess } from "@/components/ui/form-success";
@@ -8,6 +8,8 @@ import { contactFormSchema, type ContactFormData } from "@/lib/validation";
 import { trackFormSubmitted } from "@/lib/analytics";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
+
+const errorClassName = "text-sm text-red-700 dark:text-error";
 
 interface ContactFormProps {
   /** Starting text, e.g. from the services estimator; the visitor can still edit it. */
@@ -17,8 +19,13 @@ interface ContactFormProps {
 
 export function ContactForm({ defaultSubject, defaultMessage }: ContactFormProps = {}) {
   const t = useTranslations("contact.form");
+  const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,10 +39,16 @@ export function ContactForm({ defaultSubject, defaultMessage }: ContactFormProps
       const fieldErrors: Record<string, string> = {};
       for (const issue of result.error.issues) {
         const path = issue.path[0];
-        if (typeof path === "string") {
-          fieldErrors[path] = issue.message;
+        if (typeof path !== "string") continue;
+        if (issue.code === "too_big") {
+          fieldErrors[path] = t("validation.tooLong", { limit: Number(issue.maximum) });
+        } else if (issue.code === "too_small") {
+          fieldErrors[path] = t("validation.tooShort", { limit: Number(issue.minimum) });
+        } else {
+          fieldErrors[path] = t(path === "email" ? "validation.email" : "validation.invalid");
         }
       }
+      setStatus("idle");
       setErrors(fieldErrors);
       return;
     }
@@ -68,43 +81,49 @@ export function ContactForm({ defaultSubject, defaultMessage }: ContactFormProps
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <Input
-        id="name"
-        name="name"
-        label={t("name")}
-        error={errors.name}
-        required
-      />
-      <Input
-        id="email"
-        name="email"
-        type="email"
-        label={t("email")}
-        error={errors.email}
-        required
-      />
-      <Input
-        id="subject"
-        name="subject"
-        label={t("subject")}
-        defaultValue={defaultSubject}
-        error={errors.subject}
-        required
-      />
-      <Textarea
-        id="message"
-        name="message"
-        label={t("message")}
-        rows={defaultMessage ? 10 : 5}
-        defaultValue={defaultMessage}
-        error={errors.message}
-        required
-      />
+    <form ref={formRef} noValidate onSubmit={handleSubmit} className="space-y-4">
+      {(["name", "email", "subject", "message"] as const).map((name) => {
+        const error = errors[name];
+        const errorId = `${name}-error`;
+        const fieldProps = {
+          id: name,
+          name,
+          label: t(name),
+          required: true,
+          "aria-invalid": Boolean(error),
+          "aria-describedby": error ? errorId : undefined,
+          className: error
+            ? "border-red-500 focus:border-red-500 focus:ring-red-500 dark:border-red-500"
+            : undefined,
+        };
+
+        return (
+          <div key={name} className="space-y-1">
+            {name === "message" ? (
+              <Textarea
+                {...fieldProps}
+                rows={defaultMessage ? 10 : 5}
+                defaultValue={defaultMessage}
+              />
+            ) : (
+              <Input
+                {...fieldProps}
+                type={name === "email" ? "email" : "text"}
+                defaultValue={name === "subject" ? defaultSubject : undefined}
+              />
+            )}
+            {error && <p id={errorId} className={errorClassName}>{error}</p>}
+          </div>
+        );
+      })}
       {status === "error" && (
-        <p className="text-sm text-red-500">{t("error")}</p>
+        <p role="alert" className={errorClassName}>{t("error")}</p>
       )}
-      <Button type="submit" disabled={status === "sending"}>
+      <Button
+        type="submit"
+        disabled={status === "sending"}
+        className="dark:bg-brand-dark dark:hover:bg-brand-dim"
+      >
         {status === "sending" ? t("sending") : t("submit")}
       </Button>
     </form>

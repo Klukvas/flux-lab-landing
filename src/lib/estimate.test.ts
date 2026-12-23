@@ -1,15 +1,39 @@
 import { describe, expect, it } from "vitest";
-import { PRICE_ROUNDING_USD } from "@/data/pricing";
+import { PRICE_ROUNDING_USD, PROJECT_SIZES, PROJECT_TYPES } from "@/data/pricing";
 import {
   DEFAULT_PROJECT_SELECTION,
   estimateProject,
   estimateTeam,
+  getStartingEstimate,
   type ProjectSelection,
 } from "./estimate";
 
 const baseProject: ProjectSelection = DEFAULT_PROJECT_SELECTION;
 
 describe("estimateProject", () => {
+  it("advertises the lowest rounded minimum with its matching scope", () => {
+    const prices = PROJECT_TYPES.flatMap((type) =>
+      PROJECT_SIZES.map((size) =>
+        estimateProject({
+          mode: "project", type, size, addons: [], pace: "standard",
+        }).cost.min,
+      ),
+    );
+    expect(getStartingEstimate()).toEqual({
+      type: "landing", size: "s", price: Math.min(...prices),
+    });
+  });
+
+  it.each([
+    ["landing", 200, 500],
+    ["webApp", 800, 1900],
+  ] as const)("prices the simple %s example without extras", (type, min, max) => {
+    const { cost } = estimateProject({
+      mode: "project", type, size: "s", addons: [], pace: "standard",
+    });
+    expect(cost).toEqual({ min, max });
+  });
+
   // The studio's reference price: change this only when the pricing is meant to change.
   it("prices a car dealer's site (medium catalog, admin, integrations) at $1,100–2,500", () => {
     const { cost } = estimateProject({

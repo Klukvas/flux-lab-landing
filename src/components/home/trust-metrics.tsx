@@ -17,7 +17,7 @@ interface TrustMetricsProps {
 /** The hero's proof: figures first, what they count underneath; a 2x2 block on wide screens. */
 export function TrustMetrics({ metrics }: TrustMetricsProps) {
   return (
-    <ul className="rise-in flex flex-wrap gap-x-8 gap-y-4 [--rise-delay:300ms] lg:grid lg:grid-cols-2 lg:gap-x-12 lg:gap-y-6">
+    <ul className="rise-in grid grid-cols-2 gap-x-5 gap-y-4 [--rise-delay:300ms] sm:grid-cols-4 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-6">
       {metrics.map((metric) => (
         <li key={metric.key} className="flex flex-col">
           <span className="text-2xl font-bold text-brand">

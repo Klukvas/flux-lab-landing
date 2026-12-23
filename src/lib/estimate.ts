@@ -6,7 +6,9 @@ import {
   HOURLY_RATE_USD,
   MONTHLY_DEVELOPER_RATE_USD,
   PRICE_ROUNDING_USD,
+  PROJECT_SIZES,
   PROJECT_TEAM_SIZE,
+  PROJECT_TYPES,
   WEEKLY_HOURS_PER_PERSON,
   type ProjectAddon,
   type ProjectPace,
@@ -127,6 +129,31 @@ export function estimateProject(selection: ProjectSelection): ProjectEstimate {
     teamSize,
     engagement: "projectBased",
   };
+}
+
+/** Keep the advertised scope and price together, independent of the form defaults. */
+export function getStartingEstimate() {
+  return PROJECT_TYPES.flatMap((type) =>
+    PROJECT_SIZES.map((size) => {
+      const { cost } = estimateProject({
+        mode: "project",
+        type,
+        size,
+        pace: "standard",
+        addons: [],
+      });
+      return { type, size, price: cost.min };
+    }),
+  ).reduce((best, next) => (next.price < best.price ? next : best));
+}
+
+export function formatEstimateUsd(amount: number, locale: string): string {
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "USD",
+    currencyDisplay: "narrowSymbol",
+    maximumFractionDigits: 0,
+  }).format(amount);
 }
 
 export function estimateTeam(selection: TeamSelection): TeamEstimate {

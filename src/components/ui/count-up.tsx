@@ -22,20 +22,30 @@ interface CountUpProps {
   readonly suffix?: string;
 }
 
-/** Counts from zero to the figure once it scrolls into view. The server renders the final figure. */
+/** Only figures below the first viewport count up. Visible SSR values stay put. */
 export function CountUp({ value, suffix: exactSuffix }: CountUpProps) {
   const { value: target, suffix } =
     exactSuffix === undefined ? splitStat(value) : { value, suffix: exactSuffix };
   const prefersReducedMotion = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
+  const startsBelowFold = useRef(false);
   const isInView = useInView(ref, { once: true });
   // Starts at the target, so crawlers and the first paint see the real figure.
   const count = useMotionValue(target);
   const text = useTransform(count, (current) => `${Math.round(current)}${suffix}`);
 
   useEffect(() => {
-    // animate() runs outside MotionConfig, so reduced motion has to be honored here.
-    if (!isInView || prefersReducedMotion) return;
+    const element = ref.current;
+    startsBelowFold.current =
+      !!element && element.getBoundingClientRect().top >= window.innerHeight;
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !startsBelowFold.current) {
+      count.jump(target);
+      return;
+    }
+    if (!isInView) return;
     count.jump(0);
     const controls = animate(count, target, COUNT_SPRING);
     return () => controls.stop();
