@@ -46,7 +46,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             'block w-full rounded-md border bg-white px-3 py-2 text-gray-900 placeholder-gray-400 transition-colors focus:outline-none focus:ring-1 dark:bg-gray-950 dark:text-gray-100 dark:placeholder-gray-500',
             isInvalid
               ? 'border-error focus:border-error focus:ring-error'
-              : 'border-gray-300 focus:border-foreground focus:ring-foreground dark:border-gray-700',
+              : 'border-border-input focus:border-foreground focus:ring-foreground',
             className
           )}
           {...props}

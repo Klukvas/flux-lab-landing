@@ -121,7 +121,7 @@ export function CarouselControls({
   return (
     <div className={cn("flex items-center justify-between gap-4", className)}>
       <ol
-        className="flex items-center gap-2"
+        className="flex items-center gap-4"
         aria-label={t("page", { page: pages.current + 1, count: pages.count })}
       >
         {Array.from({ length: pages.count }, (_, page) => (
@@ -132,7 +132,8 @@ export function CarouselControls({
               aria-current={page === pages.current ? "true" : undefined}
               onClick={() => goToPage(page)}
               className={cn(
-                "block h-2 rounded-full transition-[width,background-color] duration-[450ms] ease-spring",
+                // The -inset-2 hit area makes each dot a 24px target; gap-4 keeps neighbours from overlapping.
+                "relative block h-2 rounded-full after:absolute after:-inset-2 transition-[width,background-color] duration-[450ms] ease-spring",
                 page === pages.current
                   ? "w-6 bg-brand"
                   : "w-2 bg-gray-400 hover:bg-gray-500 dark:bg-gray-400 dark:hover:bg-gray-300",

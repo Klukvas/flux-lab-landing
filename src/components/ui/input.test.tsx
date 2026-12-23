@@ -15,7 +15,7 @@ describe.each(fields)("%s", (_, Field) => {
     const message = screen.getByText("Enter an email");
 
     expect(field).toHaveClass("border-error", "focus:ring-error");
-    expect(field).not.toHaveClass("dark:border-gray-700", "border-gray-300");
+    expect(field).not.toHaveClass("border-border-input");
     expect(field).toHaveAttribute("aria-invalid", "true");
     expect(message).toHaveClass("text-error");
     expect(message).toHaveAttribute("id", "email-error");
@@ -38,15 +38,16 @@ describe.each(fields)("%s", (_, Field) => {
     const field = screen.getByLabelText("Subject");
 
     expect(field).toHaveClass("border-error");
-    expect(field).not.toHaveClass("dark:border-gray-700");
+    expect(field).not.toHaveClass("border-border-input");
     expect(field).toHaveAttribute("aria-describedby", "subject-error");
   });
 
-  it("keeps the gray borders on a valid field", () => {
+  it("uses the shared 3:1 input border on a valid field", () => {
     render(<Field id="name" label="Name" aria-invalid={false} />);
     const field = screen.getByLabelText("Name");
 
-    expect(field).toHaveClass("border-gray-300", "dark:border-gray-700");
+    expect(field).toHaveClass("border-border-input", "focus:border-foreground", "focus:ring-foreground");
+    expect(field).not.toHaveClass("border-gray-300", "dark:border-gray-700");
     expect(field).not.toHaveClass("border-error");
     expect(field).toHaveAttribute("aria-invalid", "false");
     expect(field).not.toHaveAttribute("aria-describedby");
