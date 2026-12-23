@@ -49,4 +49,23 @@ describe("ProjectCarousel dots", () => {
     expect(inactive).toHaveClass("bg-gray-400", "dark:bg-gray-400");
     expect(inactive).not.toHaveClass("bg-gray-200", "dark:bg-gray-600");
   });
+
+  it("gives every dot a 24px hit area without overlapping its neighbours", () => {
+    render(
+      <ProjectCarousel>
+        <CarouselSlide>One</CarouselSlide>
+        <CarouselSlide>Two</CarouselSlide>
+      </ProjectCarousel>,
+    );
+
+    const dots = [
+      screen.getByRole("button", { name: "page 1" }),
+      screen.getByRole("button", { name: "page 2" }),
+    ];
+
+    for (const dot of dots) {
+      expect(dot).toHaveClass("relative", "after:absolute", "after:-inset-2");
+    }
+    expect(dots[0].closest("ol")).toHaveClass("gap-4");
+  });
 });

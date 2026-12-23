@@ -36,6 +36,7 @@
   /* Borders */
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-border-input: var(--border-input);
 
   /* Semantic status */
   --color-success: var(--success);
@@ -90,6 +91,8 @@
   /* Borders — light mode */
   --border: rgba(91, 79, 210, 0.15);
   --border-strong: rgba(91, 79, 210, 0.30);
+  /* Form field borders: gray-400 meets 3:1 on light and dark surfaces, so no .dark override. */
+  --border-input: var(--gray-400);
 
   /* Semantic */
   --success: #52A870;

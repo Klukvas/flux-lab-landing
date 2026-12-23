@@ -12,7 +12,7 @@ interface SupportFormProps {
 }
 
 const FIELD_CLASS =
-  "block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100 dark:placeholder-gray-500";
+  "block w-full rounded-md border border-border-input bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground dark:bg-gray-950 dark:text-gray-100 dark:placeholder-gray-500";
 
 export function SupportForm({ status, errors, onSubmit }: SupportFormProps) {
   const t = useTranslations("support");

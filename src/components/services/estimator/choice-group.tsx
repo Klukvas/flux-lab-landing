@@ -44,7 +44,8 @@ export function ChoiceGroup<T extends string | number>({
             className={cn(
               // relative keeps the visually hidden input inside the card, so focusing it never scrolls the page.
               "pressable relative flex cursor-pointer flex-col rounded-lg border border-gray-200 bg-white px-4 py-3 transition-colors hover:border-gray-300 dark:border-gray-800 dark:bg-gray-950 dark:hover:border-gray-700",
-              "has-checked:border-brand has-checked:bg-brand/5 dark:has-checked:border-brand dark:has-checked:bg-brand/10",
+              // The inset shadow doubles the selected border so selection is not shown by colour alone.
+              "has-checked:border-brand has-checked:shadow-[inset_0_0_0_1px_var(--brand)] has-checked:bg-brand/5 dark:has-checked:border-brand dark:has-checked:bg-brand/10",
               "has-focus-visible:ring-2 has-focus-visible:ring-foreground has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background",
             )}
           >
