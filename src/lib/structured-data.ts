@@ -15,7 +15,7 @@ export const targetMarketsSchema = TARGET_MARKETS.map((name) => ({
 
 /** Inline stub of the site-wide Organization node, for publisher, author and provider fields. */
 export const organizationReference = {
-  "@type": "Organization",
+  "@type": "ProfessionalService",
   "@id": ORGANIZATION_ID,
   name: SITE_NAME,
   url: SITE_URL,

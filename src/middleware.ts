@@ -1,7 +1,17 @@
+import type { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from '@/i18n/routing';
 
-export default createMiddleware(routing);
+const handleLocale = createMiddleware(routing);
+const retiredProject = /^\/(?:(?:en|uk)\/)?projects\/accounting\/?$/;
+
+export default function middleware(request: NextRequest) {
+  if (retiredProject.test(request.nextUrl.pathname)) {
+    return new Response('Gone', { status: 410 });
+  }
+
+  return handleLocale(request);
+}
 
 export const config = {
   // Everything except API routes, Next internals and files, so unprefixed paths
