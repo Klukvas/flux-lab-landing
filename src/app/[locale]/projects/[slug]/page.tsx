@@ -12,6 +12,7 @@ import type {
   ProjectFeature,
   ProjectHighlight,
 } from "@/types";
+import { ProjectJsonLd } from "@/components/seo/project-json-ld";
 import { ProjectHero } from "@/components/projects/project-hero";
 import { ProjectOverview } from "@/components/projects/project-overview";
 import { ProjectChallenge } from "@/components/projects/project-challenge";
@@ -70,6 +71,7 @@ export default async function ProjectDetailPage({
   }
 
   const t = await getTranslations("projects");
+  const tNav = await getTranslations("nav");
   const p = slug;
 
   // Localize project text fields
@@ -147,6 +149,14 @@ export default async function ProjectDetailPage({
     description,
   };
 
+  const projectJsonLd = (
+    <ProjectJsonLd
+      project={localizedProject}
+      locale={locale}
+      labels={{ home: tNav("home"), projects: tNav("projects") }}
+    />
+  );
+
   // Only sections that render get a link, in the order they appear on the page.
   const sections: SectionLink[] = [
     { id: "overview", label: t("overview") },
@@ -169,6 +179,7 @@ export default async function ProjectDetailPage({
   if (project.status === "in-development") {
     return (
       <>
+        {projectJsonLd}
         <ProjectHero
           project={localizedProject}
           visitSiteLabel={t("visitSite")}
@@ -187,6 +198,7 @@ export default async function ProjectDetailPage({
 
   return (
     <>
+      {projectJsonLd}
       <ProjectHero
         project={localizedProject}
         visitSiteLabel={t("visitSite")}

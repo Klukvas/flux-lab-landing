@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { getProjectSlugs } from "@/data/projects";
 import sitemap from "./sitemap";
 import { getBlogPost } from "@/lib/mdx";
 
@@ -8,6 +9,19 @@ describe("sitemap", () => {
   const entries = sitemap();
   const urls = entries.map((entry) => entry.url);
   const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
+
+  it.each(["en", "uk"])("lists current project routes only in %s", (locale) => {
+    const base = `https://flux-lab.dev/${locale}/projects/`;
+    const projects = urls.filter((url) => url.startsWith(base));
+    expect(projects).toHaveLength(7);
+    expect(projects).toContain(`${base}jobber`);
+    for (const slug of getProjectSlugs()) {
+      expect(projects).toContain(base + slug);
+    }
+    for (const slug of ["accounting", "market", "efluxcom"]) {
+      expect(projects).not.toContain(base + slug);
+    }
+  });
 
   it("lists each URL once, job postings in both languages included", () => {
     expect(urls).toContain("https://flux-lab.dev/en/careers/rust-systems-engineer");

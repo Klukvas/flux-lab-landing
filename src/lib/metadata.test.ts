@@ -2,6 +2,31 @@ import { describe, it, expect } from "vitest";
 import { generatePageMetadata, toMetaDescription } from "./metadata";
 
 describe("generatePageMetadata", () => {
+  it("returns no page metadata when a dotted path resolves as an invalid locale", () => {
+    const metadata = generatePageMetadata({
+      title: "Home",
+      description: "Studio",
+      locale: "unknown.php",
+    });
+
+    expect(metadata).toEqual({});
+  });
+
+  it("allows indexing and full Google previews on successful pages", () => {
+    const metadata = generatePageMetadata({ title: "Projects", description: "Work" });
+    expect(metadata.robots).toEqual({
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    });
+  });
+
   it("declares every locale plus an x-default that points at the English page", () => {
     const metadata = generatePageMetadata({
       title: "Careers",
