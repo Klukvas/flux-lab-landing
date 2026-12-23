@@ -14,6 +14,20 @@ interface ProjectShowcaseProps {
   readonly url?: string;
 }
 
+function slideNumberClass(accent: string) {
+  // Compare WCAG contrast against black and white using the project's #RRGGBB accent.
+  const [red, green, blue] = [1, 3, 5].map((start) => {
+    const channel = parseInt(accent.slice(start, start + 2), 16) / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+  const blackContrast = (luminance + 0.05) / 0.05;
+  const whiteContrast = 1.05 / (luminance + 0.05);
+  return blackContrast > whiteContrast ? "text-black" : "text-white";
+}
+
 /** The case study's screenshots, one per slide, each with the features it demonstrates. */
 export function ProjectShowcase({
   screenshots,
@@ -23,6 +37,7 @@ export function ProjectShowcase({
 }: ProjectShowcaseProps) {
   if (screenshots.length === 0) return null;
 
+  const numberClass = slideNumberClass(color);
   const displayUrl = url ? url.replace(/^https?:\/\//, "") : "preview";
 
   return (
@@ -51,7 +66,7 @@ export function ProjectShowcase({
                           <div className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
                           <div className="h-2.5 w-2.5 rounded-full bg-green-400" />
                         </div>
-                        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-md bg-white px-3 py-1 text-xs text-gray-400 dark:bg-gray-800 dark:text-gray-500">
+                        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-md bg-white px-3 py-1 text-xs text-gray-500 dark:bg-gray-800 dark:text-gray-300">
                           <svg
                             aria-hidden="true"
                             className="h-3 w-3 flex-shrink-0"
@@ -73,7 +88,7 @@ export function ProjectShowcase({
                         src={item.src}
                         srcDark={item.srcDark}
                         alt={item.title}
-                        isPriority={idx === 0}
+                        preload={idx === 0 && !item.srcDark}
                       />
                     </div>
                     <CarouselControls className="relative mt-4" />
@@ -82,7 +97,7 @@ export function ProjectShowcase({
                   {/* Feature description */}
                   <div className="min-w-0 lg:col-span-2">
                     <div
-                      className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white"
+                      className={`mb-3 inline-flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold ${numberClass}`}
                       style={{ backgroundColor: color }}
                     >
                       {idx + 1}

@@ -8,14 +8,14 @@ interface ThemedImageProps {
   readonly alt: string;
   readonly className?: string;
   readonly sizes?: string;
-  /** Dark is the site's default theme, so only the dark variant is preloaded. */
-  readonly isPriority?: boolean;
+  /** Only a single, theme-independent source is safe to preload. */
+  readonly preload?: boolean;
 }
 
 /**
  * Shows the screenshot that matches the active theme. Both variants are in the markup and
  * CSS hides one, so the right one is visible from first paint with no hydration flicker;
- * the hidden one is lazy and never downloaded.
+ * native lazy loading lets the browser skip the display:none variant.
  */
 export function ThemedImage({
   src,
@@ -23,7 +23,7 @@ export function ThemedImage({
   alt,
   className,
   sizes,
-  isPriority,
+  preload,
 }: ThemedImageProps) {
   if (!srcDark) {
     return (
@@ -33,7 +33,7 @@ export function ThemedImage({
         fill
         className={className}
         sizes={sizes}
-        priority={isPriority}
+        preload={preload}
       />
     );
   }
@@ -45,6 +45,7 @@ export function ThemedImage({
         alt={alt}
         fill
         className={cn(className, "dark:hidden")}
+        loading="lazy"
         sizes={sizes}
       />
       <Image
@@ -53,7 +54,7 @@ export function ThemedImage({
         fill
         className={cn(className, "hidden dark:block")}
         sizes={sizes}
-        priority={isPriority}
+        loading="lazy"
       />
     </>
   );
