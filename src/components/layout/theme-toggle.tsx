@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 
 const BUTTON_CLASS =
@@ -34,12 +35,13 @@ function crossFade(update: () => void) {
 }
 
 export function ThemeToggle() {
+  const t = useTranslations("nav");
   const { resolvedTheme, setTheme } = useTheme();
   const hasHydrated = useHasHydrated();
 
   if (!hasHydrated) {
     return (
-      <button type="button" className={BUTTON_CLASS} aria-label="Toggle theme">
+      <button type="button" className={BUTTON_CLASS} aria-label={t("toggleTheme")}>
         <span className="block h-5 w-5" aria-hidden="true" />
       </button>
     );
@@ -54,7 +56,7 @@ export function ThemeToggle() {
       type="button"
       onClick={() => crossFade(() => setTheme(isDark ? "light" : "dark"))}
       className={`pressable ${BUTTON_CLASS} hover:bg-gray-100 hover:text-foreground dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-foreground`}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={t(isDark ? "lightMode" : "darkMode")}
     >
       {isDark ? (
         <svg

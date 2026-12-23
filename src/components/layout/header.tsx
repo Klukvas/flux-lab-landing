@@ -63,7 +63,7 @@ export function Header() {
           <Link
             href="/"
             className="flex items-center"
-            aria-label="flux-lab.dev — home"
+            aria-label={`flux-lab.dev — ${t("home")}`}
           >
             <Logo size="lg" />
           </Link>

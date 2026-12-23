@@ -64,7 +64,9 @@ export function CatalogCard({
               {status}
             </span>
           </div>
-          <p className={styles.tags}>{project.tags.join(" · ")}</p>
+          <p className={styles.tags}>
+            {project.tags.map((tag) => t(`tags.${tag}`)).join(" · ")}
+          </p>
           <p className={styles.tagline}>{text("tagline", project.tagline)}</p>
           <p className={styles.description}>
             {text("description", project.description)}

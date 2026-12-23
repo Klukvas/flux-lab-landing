@@ -56,7 +56,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
       <div className="mt-4 flex flex-wrap gap-1.5">
         {project.tags.map((tag) => (
-          <Badge key={tag}>{tag}</Badge>
+          <Badge key={tag}>{t(`tags.${tag}`)}</Badge>
         ))}
       </div>
 

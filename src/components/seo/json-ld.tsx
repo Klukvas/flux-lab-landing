@@ -3,13 +3,15 @@ import {
   SITE_URL,
   SITE_DESCRIPTION,
   CONTACT_EMAIL,
-  SOCIAL_LINKS,
+  CONTACT_LOCATION,
+  FOUNDED_YEAR,
 } from "@/lib/constants";
 import { locales } from "@/i18n/config";
 import {
   LOGO_URL,
   ORGANIZATION_ID,
   WEBSITE_ID,
+  organizationReference,
   targetMarketsSchema,
 } from "@/lib/structured-data";
 import { JsonLdScript } from "./json-ld-script";
@@ -20,25 +22,23 @@ import { JsonLdScript } from "./json-ld-script";
  * treats markup for content that isn't visible on the page as spam.
  */
 export function JsonLd() {
-  const sameAs = Object.values(SOCIAL_LINKS);
+  const [addressLocality, addressCountry] = CONTACT_LOCATION.split(", ");
 
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": ORGANIZATION_ID,
-        name: SITE_NAME,
-        url: SITE_URL,
+        ...organizationReference,
+        alternateName: ["flux-lab", "Flux Lab", "fluxLab"],
         logo: { "@type": "ImageObject", url: LOGO_URL },
         description: SITE_DESCRIPTION,
         email: CONTACT_EMAIL,
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Kyiv",
-          addressCountry: "UA",
+          addressLocality,
+          addressCountry,
         },
-        foundingDate: "2023",
+        foundingDate: String(FOUNDED_YEAR),
         areaServed: targetMarketsSchema,
         knowsAbout: [
           "Software Development Outsourcing",
@@ -54,7 +54,6 @@ export function JsonLd() {
           "Node.js",
           "PostgreSQL",
         ],
-        ...(sameAs.length > 0 && { sameAs }),
       },
       {
         "@type": "WebSite",

@@ -10,28 +10,41 @@
     "blog": "Blog",
     "about": "About",
     "careers": "Careers",
-    "contact": "Contact"
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "toggleTheme": "Toggle theme",
+    "lightMode": "Switch to light mode",
+    "darkMode": "Switch to dark mode",
+    "scrollToTop": "Scroll to top",
+    "switchLanguage": {
+      "en": "Switch to English",
+      "uk": "Switch to Ukrainian"
+    }
   },
   "home": {
     "hero": {
       "eyebrow": "Software development studio · Kyiv, Ukraine",
-      "titleLead": "46K+ Users.",
-      "titleWord1": "One Team.",
-      "titleWord2": "{count, plural, one {# Product.} other {# Products.}}",
-      "titleWord3": "Zero Hand-offs.",
-      "subtitle": "A Kyiv product studio, not an agency. We run {count, plural, one {# SaaS product} other {# SaaS products}} of our own and build yours with the same team, the same stack and the same 8-week MVP playbook.",
-      "cta": "View Our Work",
-      "secondaryCta": "Get in Touch",
-      "trustUsers": "Users on our products",
-      "trustCompanies": "Companies on our products",
-      "trustProducts": "Products live",
-      "scrollCue": "Scroll to what we do",
+      "title": "We build web and mobile products <accent>for startups and businesses</accent>",
+      "subtitle": "One team takes your project from design to launch.",
+      "estimate": "{size} {type} estimates from {price}",
+      "types": {
+        "landing": "landing page",
+        "catalog": "catalog",
+        "webApp": "web app",
+        "mobile": "mobile app"
+      },
+      "cta": "Estimate your project",
+      "secondaryCta": "Our work",
+      "trustUsers": "People using our products",
+      "trustCompanies": "Companies using our products",
+      "trustProducts": "{count, plural, one {Live product} other {Live products}}",
       "trustSince": "Studio founded"
     },
     "featuredProjects": {
       "eyebrow": "Our products",
       "title": "Products We Run",
-      "subtitle": "Eight SaaS products, built and operated by the same team that will build yours.",
+      "subtitle": "The team that will build your product runs {count, plural, one {# live product} other {# live products}} of its own.",
       "viewAll": "View All Projects",
       "previous": "Previous products",
       "next": "Next products",
@@ -42,6 +55,12 @@
       "integratedWith": "Integrated with"
     },
     "capabilities": {
+      "diagram": {
+        "jobs": "Redis · jobs",
+        "architecture": "multi-tenant · roles · real-time",
+        "deployed": "deploy ok",
+        "monitoring": "uptime · alerts · on-call"
+      },
       "eyebrow": "What we do",
       "title": "Capabilities",
       "subtitle": "Product thinking, engineering and operations from one team.",
@@ -95,11 +114,10 @@
       "viewAll": "Services, Process & FAQ"
     },
     "stats": {
-      "projects": "Products Live",
-      "experience": "Years of Experience",
-      "technologies": "Technologies",
-      "users": "Active Users",
-      "companies": "Companies Served"
+      "users": "People using our products",
+      "companies": "Companies using our products",
+      "founded": "Studio founded",
+      "technologies": "Technologies"
     },
     "testimonials": {
       "title": "What Our Clients Say",
@@ -110,12 +128,12 @@
       "eyebrow": "Why us",
       "title": "Why fluxLab?",
       "subtitle": "What makes us different from other dev studios",
-      "productBuilders": "Product Builders, Not Just Coders",
-      "productBuildersDesc": "We've built {count} of our own SaaS products. We think in user flows and business metrics, not just tickets.",
+      "productBuilders": "Product Experience",
+      "productBuildersDesc": "We run {count, plural, one {# live product} other {# live products}} of our own. We plan features around user needs and business goals.",
       "fullOwnership": "Full Ownership",
-      "fullOwnershipDesc": "One team from design to deployment. No hand-offs, no gaps.",
+      "fullOwnershipDesc": "One team handles design, development, launch and ongoing support.",
       "battleTested": "Battle-Tested Stack",
-      "battleTestedDesc": "React, Next.js, Go, Node.js, PostgreSQL — the same stack that runs our products for 46K+ users.",
+      "battleTestedDesc": "We use React, Next.js, Go, Node.js and PostgreSQL in our own products.",
       "transparent": "Transparent Process",
       "transparentDesc": "Weekly demos, shared repos, direct Slack access. You see everything."
     },
@@ -163,6 +181,16 @@
     }
   },
   "projects": {
+    "tags": {
+      "Web App": "Web App",
+      "Mobile": "Mobile",
+      "SaaS": "SaaS",
+      "AI": "AI",
+      "Real-time": "Real-time",
+      "Template": "Template",
+      "Personal": "Personal",
+      "E-Commerce": "E-Commerce"
+    },
     "status": {
       "active": "Active",
       "beta": "Beta",
@@ -172,7 +200,7 @@
     },
     "title": "Our Projects",
     "subtitle": "Explore our portfolio of digital products",
-    "metaTitle": "Case Studies: SaaS Products We Built and Run",
+    "metaTitle": "Case Studies of Our Products and Website Templates",
     "metaDescription": "Case studies of SaaS products and templates we built and run: an SEO and AI-search site audit, a car wash CRM, an AI job tracker and a car dealer storefront.",
     "viewProject": "View Project",
     "users": "Users",
@@ -439,7 +467,11 @@
       "q4": "What happens after launch?",
       "a4": "We offer ongoing support and maintenance packages. Many clients keep us on retainer for feature development and bug fixes.",
       "q5": "Do you work with startups?",
-      "a5": "Absolutely. We offer flexible engagement models that scale with your budget. Several of our own products started as lean MVPs."
+      "a5": "Absolutely. We offer flexible engagement models that scale with your budget. Several of our own products started as lean MVPs.",
+      "q6": "How much does an MVP cost?",
+      "a6": "The cost depends on scope. For example, we estimate {min}–{max} for a simple web app at a standard pace with no add-ons. We provide a final quote once we confirm the scope with you.",
+      "q7": "Where are you located?",
+      "a7": "Our studio is based in Kyiv, Ukraine. We work remotely with clients worldwide."
     },
     "outsourcingFeatures": ["Dedicated development teams", "Flexible scaling", "Seamless integration", "Regular reporting"],
     "consultingFeatures": ["Architecture review", "Technology assessment", "Performance audit", "Security analysis"],
@@ -477,16 +509,15 @@
     "title": "About Us",
     "subtitle": "We build software that sells itself.",
     "metaTitle": "About Us: Product Studio from Kyiv, Ukraine",
-    "metaDescription": "We build, launch and run our own SaaS products, then bring the same senior team to client work. Meet the Kyiv studio behind products used by 46K+ people.",
+    "metaDescription": "Meet the Kyiv team that designs, builds and runs its own products and develops software for clients worldwide.",
     "mission": {
-      "title": "We're a product studio, not an agency.",
-      "description": "We build our own SaaS products from scratch — and help clients do the same. Every architecture decision, every deployment pipeline, every performance optimization we recommend has been battle-tested on our own products first. When we say something works at scale, we have the metrics to prove it."
+      "title": "We build and run our own products.",
+      "description": "We test our technical decisions on products we maintain ourselves. When we recommend an architecture or a change to improve performance, we can show you how it worked in practice."
     },
     "stats": {
-      "products": "Products Live",
-      "users": "Users",
-      "companies": "Companies Served",
-      "years": "Years Building Together"
+      "users": "People using our products",
+      "companies": "Companies using our products",
+      "founded": "Studio founded"
     },
     "values": {
       "eyebrow": "Our principles",
@@ -506,7 +537,7 @@
       "members": {
         "0": {
           "role": "Founder & Lead Developer",
-          "bio": "Full-stack developer with 8+ years of experience building scalable web applications. Architected all seven fluxLab products from the ground up."
+          "bio": "Full-stack developer with 8+ years of experience building scalable web applications. Architected all fluxLab products from the ground up."
         },
         "1": {
           "role": "Frontend Developer",
@@ -525,24 +556,24 @@
     "timeline": {
       "eyebrow": "Milestones",
       "2021": {
-        "title": "Team Formed",
-        "description": "Four senior developers from enterprise backgrounds joined forces. Combined 20+ years of experience in React, Node.js, PostgreSQL, and cloud infrastructure."
+        "title": "Our team starts working together",
+        "description": "Before founding the studio, we started building products together."
       },
       "2022": {
         "title": "First Product Shipped",
         "description": "Built and launched our first SaaS product in 10 weeks. Reached 1,000 users in the first month and attracted an acquisition offer within 6 months."
       },
-      "2023": {
-        "title": "Studio Founded",
-        "description": "Closed our first product exit. Used the proceeds to found fluxLab.dev as a full-time product studio. Established our 8-week MVP playbook."
+      "founded": {
+        "title": "Studio founded",
+        "description": "We used the proceeds from selling our first product to establish fluxLab.dev and developed our eight-week MVP process."
       },
       "2024": {
-        "title": "3 Products, 27K Users",
-        "description": "Building our own digital products and refining how we design, ship and operate them."
+        "title": "Product development",
+        "description": "We refined how we design, launch and maintain our products."
       },
       "2025": {
-        "title": "46K+ Users, 800+ Companies",
-        "description": "Expanded the portfolio with Cursopus (AI job tracker), Market (e-commerce), and LifeSpan (health). Added Go to our stack. Serving 800+ companies across multiple industries."
+        "title": "Expanding our portfolio",
+        "description": "We expanded our product portfolio and added Go to our stack."
       },
       "2026": {
         "title": "FluxRadar Launched",
@@ -552,7 +583,7 @@
     },
     "cta": {
       "title": "Want the same team behind your next product?",
-      "description": "We bring the same stack, processes, and speed that powers our 46K+ user products.",
+      "description": "We bring the same team, tools and process we use to build and run our own products.",
       "button": "Let's Talk"
     }
   },
@@ -560,7 +591,7 @@
     "title": "Careers",
     "subtitle": "Join our team and build amazing products",
     "metaTitle": "Remote Jobs: Rust, C# / .NET, Technical Writer",
-    "metaDescription": "Remote jobs at a Kyiv product studio: Rust systems engineer, C# / .NET backend developer and technical writer roles on SaaS products used by 46K+ people.",
+    "metaDescription": "Remote jobs at a Kyiv product studio: Rust systems engineer, C# / .NET backend developer and technical writer roles on our software products.",
     "openPositions": "Open Positions",
     "noPositions": "No open positions at the moment. Check back later!",
     "apply": "Apply Now",
@@ -597,13 +628,20 @@
       "message": "Message",
       "submit": "Send Message",
       "sending": "Sending...",
+      "validation": {
+        "tooShort": "Enter at least {limit} characters.",
+        "tooLong": "Enter no more than {limit} characters.",
+        "email": "Please enter a valid email address.",
+        "invalid": "Please check this field."
+      },
       "success": "Message sent successfully! We'll get back to you soon.",
       "error": "Failed to send. Please try again."
     },
     "info": {
       "email": "Email",
       "location": "Location",
-      "social": "Follow Us"
+      "social": "Follow Us",
+      "city": "Kyiv, Ukraine"
     }
   },
   "cookieConsent": {
@@ -654,6 +692,7 @@
     "error": "Something went wrong",
     "backToHome": "Back to Home",
     "notFound": "Page Not Found",
-    "notFoundDescription": "The page you are looking for does not exist."
+    "notFoundDescription": "The page you are looking for does not exist.",
+    "retry": "Retry"
   }
 }

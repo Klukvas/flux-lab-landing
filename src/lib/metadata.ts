@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { defaultLocale, locales, type Locale } from "@/i18n/config";
+import { defaultLocale, isLocale, locales, type Locale } from "@/i18n/config";
 import { SITE_NAME, SITE_URL } from "./constants";
 
 /** Google trims snippets at roughly 155–160 characters; longer text ends mid-sentence. */
@@ -76,6 +76,11 @@ export function generatePageMetadata({
   availableLocales,
   article,
 }: GenerateMetadataParams): Metadata {
+  // Page metadata can resolve even when the locale layout calls notFound().
+  if (!isLocale(locale)) {
+    return {};
+  }
+
   const url = `${SITE_URL}/${locale}${path}`;
   const ogImage = image === null ? undefined : (image ?? "/og-default.png");
   const images = ogImage === undefined ? {} : { images: [{ url: ogImage, width: 1200, height: 630, alt: title }] };
@@ -102,6 +107,17 @@ export function generatePageMetadata({
   return {
     title: skipsBrand ? { absolute: title } : title,
     description: metaDescription,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
     alternates: {
       canonical: url,
       languages: buildLanguageAlternates(path, availableLocales),

@@ -1,3 +1,4 @@
+import { FOUNDED_YEAR } from "@/lib/constants";
 import type { TeamMember, TimelineEvent } from "@/types";
 
 export const teamMembers: readonly TeamMember[] = [
@@ -54,9 +55,9 @@ export const timelineEvents: readonly TimelineEvent[] = [
     descriptionKey: "timeline.2022.description",
   },
   {
-    year: 2023,
-    titleKey: "timeline.2023.title",
-    descriptionKey: "timeline.2023.description",
+    year: FOUNDED_YEAR,
+    titleKey: "timeline.founded.title",
+    descriptionKey: "timeline.founded.description",
   },
   {
     year: 2024,

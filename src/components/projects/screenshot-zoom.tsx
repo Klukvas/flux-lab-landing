@@ -1,7 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import { ThemedImage } from "./themed-image";
 
@@ -10,7 +12,7 @@ interface ScreenshotZoomProps {
   /** The dark-theme variant, shown instead of `src` while the dark theme is active. */
   readonly srcDark?: string;
   readonly alt: string;
-  readonly isPriority?: boolean;
+  readonly preload?: boolean;
   /** The frame's aspect class. Carousel slides share the wide default so they line up. */
   readonly aspectClassName?: string;
   /** How wide the thumbnail renders, so the browser fetches a fitting size. */
@@ -30,20 +32,28 @@ export function ScreenshotZoom({
   src,
   srcDark,
   alt,
-  isPriority,
+  preload,
   aspectClassName = "aspect-[2/1]",
-  sizes = "(max-width: 768px) 100vw, 60vw",
+  // At lg the frame spans three of five columns and two gaps, capped by max-w-7xl.
+  sizes = "(min-width: 1280px) 682px, (min-width: 1024px) calc(60vw - 86.4px), (min-width: 640px) calc(100vw - 100px), calc(100vw - 68px)",
   openLabel,
   closeLabel,
 }: ScreenshotZoomProps) {
   const t = useTranslations("projects");
+  const [isOpen, setIsOpen] = useState(false);
+  const { resolvedTheme } = useTheme();
+  const zoomSrc = resolvedTheme === "dark" && srcDark ? srcDark : src;
+  const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   return (
     <>
       <button
         type="button"
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={() => {
+          dialogRef.current?.showModal();
+          setIsOpen(true);
+        }}
         aria-label={openLabel ?? t("openScreenshot", { title: alt })}
         className={cn(
           "group relative block",
@@ -57,7 +67,7 @@ export function ScreenshotZoom({
           alt={alt}
           className="object-contain object-top"
           sizes={sizes}
-          isPriority={isPriority}
+          preload={preload}
         />
         <span
           aria-hidden="true"
@@ -68,30 +78,95 @@ export function ScreenshotZoom({
       </button>
 
       {/* A native modal dialog brings Escape, focus trapping and an inert page for free.
-          Any click inside closes it, as image viewers usually do. */}
+          Keep repeat clicks on Retry from dismissing the viewer during recovery. */}
       <dialog
         ref={dialogRef}
+        onClose={(event) => {
+          // A queued close event can arrive after the next showModal().
+          if (!event.currentTarget.open) setIsOpen(false);
+        }}
         aria-label={alt}
         onClick={() => dialogRef.current?.close()}
         className="m-0 h-dvh max-h-none w-dvw max-w-none cursor-zoom-out bg-transparent p-4 backdrop:bg-black/85 backdrop:backdrop-blur-sm sm:p-8"
       >
         <div className="relative h-full w-full">
-          <ThemedImage
-            src={src}
-            srcDark={srcDark}
-            alt={alt}
-            className="object-contain"
-            sizes="100vw"
-          />
+          {isOpen && (
+            <ZoomImage
+              key={zoomSrc}
+              src={zoomSrc}
+              alt={alt}
+              onRetry={() => closeRef.current?.focus()}
+            />
+          )}
         </div>
         <button
           type="button"
+          ref={closeRef}
           aria-label={closeLabel ?? t("closeScreenshot")}
           className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-sm hover:bg-black/80"
         >
           <CloseIcon />
         </button>
       </dialog>
+    </>
+  );
+}
+
+function ZoomImage({
+  src,
+  alt,
+  onRetry,
+}: {
+  readonly src: string;
+  readonly alt: string;
+  readonly onRetry: () => void;
+}) {
+  const t = useTranslations("common");
+  const [status, setStatus] = useState<
+    "loading" | "retrying" | "ready" | "error"
+  >("loading");
+
+  if (status === "error") {
+    return (
+      <div className="flex h-full flex-col items-center justify-center gap-4 text-white">
+        <p role="alert">{t("error")}</p>
+        <button
+          type="button"
+          className="cursor-pointer rounded-full bg-white px-5 py-3 font-medium text-gray-950"
+          onClick={(event) => {
+            event.stopPropagation();
+            onRetry();
+            setStatus("retrying");
+          }}
+        >
+          {t("retry")}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="100vw"
+        className="object-contain"
+        onLoad={() => setStatus("ready")}
+        onError={() => setStatus("error")}
+      />
+      {(status === "loading" || status === "retrying") && (
+        <p
+          role="status"
+          className="absolute inset-0 grid place-items-center text-white"
+          onClick={(event) => {
+            if (status === "retrying") event.stopPropagation();
+          }}
+        >
+          {t("loading")}
+        </p>
+      )}
     </>
   );
 }
@@ -124,7 +199,11 @@ function CloseIcon() {
       strokeWidth={2}
       stroke="currentColor"
     >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M6 18 18 6M6 6l12 12"
+      />
     </svg>
   );
 }

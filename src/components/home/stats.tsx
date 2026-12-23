@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { Container, AnimatedSection } from "@/components/ui";
-import { STATS } from "@/lib/constants";
+import { FOUNDED_YEAR, STATS } from "@/lib/constants";
 import { formatNumber } from "@/lib/utils";
 
 export function Stats() {
@@ -12,8 +12,8 @@ export function Stats() {
   const statItems = [
     { value: formatNumber(STATS.users), label: t("users") },
     { value: formatNumber(STATS.companies), label: t("companies") },
-    { value: `${STATS.experience}+`, label: t("experience") },
-    { value: "25+", label: t("technologies") },
+    { value: FOUNDED_YEAR, label: t("founded") },
+    { value: formatNumber(STATS.technologies), label: t("technologies") },
   ];
 
   return (

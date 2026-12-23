@@ -33,10 +33,12 @@ export function GoogleAnalytics() {
     <>
       <Script
         id="ga-init"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: buildInitScript(measurementId) }}
       />
       <Script
         id="ga-tag"
+        strategy="lazyOnload"
         src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
       />
     </>

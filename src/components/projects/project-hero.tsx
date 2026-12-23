@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import type { Project } from "@/types";
-import { Container, Badge, Button } from "@/components/ui";
+import { Container, Badge, Button, buttonStyles } from "@/components/ui";
 
 function formatStat(n: number): string {
   if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}K+`;
@@ -33,25 +33,25 @@ export function ProjectHero({
 
   return (
     <section className="relative py-12 sm:py-16">
-      <div className="absolute inset-0 -z-10 grid-bg opacity-40" />
+      <div className="absolute inset-0 -z-10 grid-bg opacity-40 dark:opacity-15" />
       <div className="absolute inset-0 -z-10 glow" />
       <Container>
         <div className="mx-auto max-w-3xl text-center">
-          <div className="rise-in flex items-center justify-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-sm font-bold text-foreground dark:border-gray-800">
+          <div className="rise-in flex flex-wrap items-center justify-center gap-3">
+            <span className="flex h-10 max-w-10 flex-[1_1_2.375rem] items-center justify-center rounded-xl border border-gray-200 text-sm font-bold text-foreground dark:border-gray-800">
               {project.icon}
             </span>
-            <h1 className="gradient-text text-3xl font-bold sm:text-4xl">
+            <h1 className="gradient-text min-w-0 text-3xl font-bold [overflow-wrap:anywhere] sm:text-4xl">
               {project.name}
             </h1>
             <Badge variant={statusVariant[project.status]}>
               {t(project.status)}
             </Badge>
           </div>
-          <p className="rise-in mt-2 text-lg text-gray-500 [--rise-delay:80ms] dark:text-gray-400">
+          <p className="rise-in mt-2 text-lg text-gray-500 [--rise-delay:80ms] dark:text-gray-300">
             {project.tagline}
           </p>
-          <p className="rise-in mt-4 text-sm text-gray-500 [--rise-delay:160ms] dark:text-gray-400">
+          <p className="rise-in mt-4 text-sm text-gray-500 [--rise-delay:160ms] dark:text-gray-300">
             {project.description}
           </p>
 
@@ -62,7 +62,7 @@ export function ProjectHero({
                   <span className="text-lg font-bold text-foreground">
                     {formatStat(project.stats.users)}
                   </span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                  <span className="text-xs text-gray-500 dark:text-gray-300">
                     {usersLabel}
                   </span>
                 </div>
@@ -70,15 +70,22 @@ export function ProjectHero({
                   <span className="text-lg font-bold text-foreground">
                     {formatStat(project.stats.companies)}
                   </span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                  <span className="text-xs text-gray-500 dark:text-gray-300">
                     {companiesLabel}
                   </span>
                 </div>
               </>
             )}
             {project.url && (
-              <a href={project.url} target="_blank" rel="noopener noreferrer">
-                <Button>{visitSiteLabel}</Button>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonStyles({
+                  className: "dark:bg-brand-dark dark:hover:bg-brand-dim",
+                })}
+              >
+                {visitSiteLabel}
               </a>
             )}
             {project.github && (
