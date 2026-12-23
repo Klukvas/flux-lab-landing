@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Input } from "./input";
@@ -51,5 +53,48 @@ describe.each(fields)("%s", (_, Field) => {
     expect(field).not.toHaveClass("border-error");
     expect(field).toHaveAttribute("aria-invalid", "false");
     expect(field).not.toHaveAttribute("aria-describedby");
+  });
+});
+
+describe.each(fields)("%s placeholder", (_, Field) => {
+  it("uses the shared placeholder token instead of fixed grays", () => {
+    render(<Field id="hint" label="Hint" placeholder="Example" />);
+    const field = screen.getByLabelText("Hint");
+
+    expect(field).toHaveClass("placeholder:text-placeholder");
+    expect(field).not.toHaveClass("placeholder-gray-400", "dark:placeholder-gray-500");
+  });
+});
+
+const globalsCss = readFileSync(join(__dirname, "../../app/globals.css"), "utf8");
+
+function luminance(hex: string): number {
+  const channels = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255);
+  const [r, g, b] = channels.map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(a: string, b: string): number {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+function placeholderIn(selector: string): string {
+  const block = globalsCss.match(new RegExp(`${selector}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
+  const value = block.match(/--placeholder:\s*(#[0-9A-Fa-f]{6});/)?.[1];
+  if (!value) throw new Error(`--placeholder not set in ${selector}`);
+  return value;
+}
+
+describe("placeholder token", () => {
+  it("is exposed as a Tailwind colour", () => {
+    expect(globalsCss).toContain("--color-placeholder: var(--placeholder);");
+  });
+
+  it.each([
+    [":root", "#FFFFFF"],
+    ["\\.dark", "#04030A"],
+  ])("meets 4.5:1 on the %s field background", (selector, background) => {
+    expect(contrast(placeholderIn(selector), background)).toBeGreaterThanOrEqual(4.5);
   });
 });

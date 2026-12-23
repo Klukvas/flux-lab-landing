@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Input, Textarea } from "@/components/ui";
 import { FormSuccess } from "@/components/ui/form-success";
 
 export type SupportFormStatus = "idle" | "sending" | "success" | "error";
@@ -11,62 +12,47 @@ interface SupportFormProps {
   readonly onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
 }
 
-const FIELD_CLASS =
-  "block w-full rounded-md border border-border-input bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground dark:bg-gray-950 dark:text-gray-100 dark:placeholder-gray-500";
-
 export function SupportForm({ status, errors, onSubmit }: SupportFormProps) {
   const t = useTranslations("support");
 
   if (status === "success") {
-    return (
-      <FormSuccess message={t("success")} size="sm" isBare />
-    );
+    return <FormSuccess message={t("success")} size="sm" isBare />;
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-3">
-      <div className="space-y-1">
-        <input
-          id="support-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          placeholder={t("email")}
-          aria-label={t("email")}
-          required
-          className={FIELD_CLASS}
-        />
-        {errors.email && (
-          <p className="text-xs text-error">{errors.email}</p>
-        )}
-      </div>
-      <div className="space-y-1">
-        <input
-          id="support-subject"
-          name="subject"
-          placeholder={t("subject")}
-          aria-label={t("subject")}
-          required
-          className={FIELD_CLASS}
-        />
-        {errors.subject && (
-          <p className="text-xs text-error">{errors.subject}</p>
-        )}
-      </div>
-      <div className="space-y-1">
-        <textarea
-          id="support-message"
-          name="message"
-          placeholder={t("message")}
-          aria-label={t("message")}
-          rows={3}
-          required
-          className={FIELD_CLASS}
-        />
-        {errors.message && (
-          <p className="text-xs text-error">{errors.message}</p>
-        )}
-      </div>
+    // The browser's own required/email bubbles are untranslated and would pre-empt the
+    // localized schema messages, so validation is left to the submit handler.
+    <form noValidate onSubmit={onSubmit} className="space-y-3">
+      {/* The widget renders on every page, including /contact, whose fields already use the
+          bare names as ids, so these carry a prefix to stay unique. */}
+      <Input
+        id="support-email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        label={t("email")}
+        error={errors.email}
+        required
+        className="text-sm"
+      />
+      <Input
+        id="support-subject"
+        name="subject"
+        label={t("subject")}
+        error={errors.subject}
+        required
+        className="text-sm"
+      />
+      <Textarea
+        id="support-message"
+        name="message"
+        label={t("message")}
+        placeholder={t("messageHint")}
+        error={errors.message}
+        rows={3}
+        required
+        className="text-sm"
+      />
       {status === "error" && (
         <p role="alert" className="text-xs text-error">
           {t("error")}

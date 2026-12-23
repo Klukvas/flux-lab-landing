@@ -678,14 +678,21 @@
   },
   "support": {
     "title": "How can we help?",
-    "email": "Your email",
+    "email": "Email",
     "subject": "Subject",
-    "message": "Describe your issue...",
+    "message": "Message",
+    "messageHint": "Describe your issue...",
     "submit": "Send",
     "sending": "Sending...",
     "success": "Sent! We'll get back to you shortly.",
     "error": "Failed to send. Please try again.",
-    "aria": "Open support form"
+    "aria": "Open support form",
+    "validation": {
+      "tooShort": "Enter at least {limit} characters.",
+      "tooLong": "Enter no more than {limit} characters.",
+      "email": "Please enter a valid email address.",
+      "invalid": "Please check this field."
+    }
   },
   "common": {
     "loading": "Loading...",
