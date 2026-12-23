@@ -9,7 +9,7 @@ import { trackFormSubmitted } from "@/lib/analytics";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
-const errorClassName = "text-sm text-red-700 dark:text-error";
+const errorClassName = "text-sm text-error";
 
 interface ContactFormProps {
   /** Starting text, e.g. from the services estimator; the visitor can still edit it. */
@@ -92,9 +92,6 @@ export function ContactForm({ defaultSubject, defaultMessage }: ContactFormProps
           required: true,
           "aria-invalid": Boolean(error),
           "aria-describedby": error ? errorId : undefined,
-          className: error
-            ? "border-red-500 focus:border-red-500 focus:ring-red-500 dark:border-red-500"
-            : undefined,
         };
 
         return (

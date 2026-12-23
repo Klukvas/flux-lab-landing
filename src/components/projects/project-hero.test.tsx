@@ -1,14 +1,15 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { getProjectBySlug } from "@/data/projects";
+import type { Project } from "@/types";
 import { ProjectHero } from "./project-hero";
 
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
 }));
 
-function renderHero(slug: string) {
-  const project = getProjectBySlug(slug)!;
+function renderHero(slug: string, overrides: Partial<Project> = {}) {
+  const project = { ...getProjectBySlug(slug)!, ...overrides };
   render(
     <ProjectHero
       project={project}
@@ -32,6 +33,19 @@ describe("ProjectHero", () => {
     expect(link).toHaveClass("dark:bg-brand-dark");
     expect(link.tabIndex).toBe(0);
     expect(link.querySelector("button, a[href], [tabindex]")).toBeNull();
+  });
+
+  it("renders View Code as one outline link with no button inside", () => {
+    const github = "https://github.com/example/repo";
+    renderHero("jobber", { github });
+    const link = screen.getByRole("link", { name: "View Code" });
+
+    expect(link).toHaveAttribute("href", github);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(link.querySelector("button, a[href], [tabindex]")).toBeNull();
+    expect(screen.queryByRole("button", { name: "View Code" })).toBeNull();
+    expect(link).toHaveClass("border-gray-300");
   });
 
   it.each(["receiptmaster", "lifespan"])(

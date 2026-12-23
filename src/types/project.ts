@@ -112,6 +112,13 @@ export interface ProjectCatalog {
   readonly motif?: ProjectCatalogMotif;
 }
 
+/** A price the project page shows, so structured data never states one the visitor can't see. */
+export interface ProjectOffer {
+  readonly name: string;
+  readonly priceUsd: number;
+  readonly isMonthly?: boolean;
+}
+
 export interface Project {
   readonly slug: string;
   readonly name: string;
@@ -137,4 +144,6 @@ export interface Project {
   readonly featured: boolean;
   readonly stats?: ProjectStats;
   readonly launchDate: string;
+  readonly applicationCategory?: "BusinessApplication" | "LifestyleApplication";
+  readonly offers?: readonly ProjectOffer[];
 }

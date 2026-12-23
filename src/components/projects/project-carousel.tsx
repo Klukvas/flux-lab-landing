@@ -135,7 +135,7 @@ export function CarouselControls({
                 "block h-2 rounded-full transition-[width,background-color] duration-[450ms] ease-spring",
                 page === pages.current
                   ? "w-6 bg-brand"
-                  : "w-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-600 dark:hover:bg-gray-500",
+                  : "w-2 bg-gray-400 hover:bg-gray-500 dark:bg-gray-400 dark:hover:bg-gray-300",
               )}
             />
           </li>

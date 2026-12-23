@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import type { Project } from "@/types";
-import { Container, Badge, Button, buttonStyles } from "@/components/ui";
+import { Container, Badge, buttonStyles } from "@/components/ui";
 
 function formatStat(n: number): string {
   if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}K+`;
@@ -93,8 +93,9 @@ export function ProjectHero({
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                className={buttonStyles({ variant: "outline" })}
               >
-                <Button variant="outline">{viewCodeLabel}</Button>
+                {viewCodeLabel}
               </a>
             )}
           </div>

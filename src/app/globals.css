@@ -7,7 +7,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: "Syne Variable", sans-serif;
-  --font-mono: "DM Mono", monospace;
+  --font-mono: "DM Mono", "IBM Plex Mono", monospace;
 
   /* Gray ramp — maps Tailwind gray-* utilities to our violet-tinted CSS vars */
   --color-gray-50: var(--gray-50);
@@ -94,7 +94,7 @@
   /* Semantic */
   --success: #52A870;
   --success-bg: #E8F5ED;
-  --error: #CC6060;
+  --error: #B42318;
   --error-bg: #FDECEC;
 }
 
@@ -138,7 +138,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-mono), "DM Mono", monospace;
+  font-family: var(--font-mono);
 }
 
 /* Smooth scrolling */

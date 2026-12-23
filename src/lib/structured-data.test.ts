@@ -35,7 +35,7 @@ describe("site-wide structured data", () => {
     expect(studio.address).toEqual({
       "@type": "PostalAddress",
       addressLocality: "Kyiv",
-      addressCountry: "Ukraine",
+      addressCountry: "UA",
     });
     for (const key of ["sameAs", "telephone", "aggregateRating", "review"]) {
       expect(studio).not.toHaveProperty(key);

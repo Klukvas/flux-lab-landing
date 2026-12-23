@@ -4,6 +4,7 @@ import {
   SITE_DESCRIPTION,
   CONTACT_EMAIL,
   CONTACT_LOCATION,
+  CONTACT_COUNTRY_CODE,
   FOUNDED_YEAR,
 } from "@/lib/constants";
 import { locales } from "@/i18n/config";
@@ -22,7 +23,7 @@ import { JsonLdScript } from "./json-ld-script";
  * treats markup for content that isn't visible on the page as spam.
  */
 export function JsonLd() {
-  const [addressLocality, addressCountry] = CONTACT_LOCATION.split(", ");
+  const [addressLocality] = CONTACT_LOCATION.split(", ");
 
   const graph = {
     "@context": "https://schema.org",
@@ -36,7 +37,7 @@ export function JsonLd() {
         address: {
           "@type": "PostalAddress",
           addressLocality,
-          addressCountry,
+          addressCountry: CONTACT_COUNTRY_CODE,
         },
         foundingDate: String(FOUNDED_YEAR),
         areaServed: targetMarketsSchema,
