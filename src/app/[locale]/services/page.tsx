@@ -10,6 +10,7 @@ import { FaqJsonLd } from "@/components/seo/faq-json-ld";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { ServicesJsonLd } from "@/components/seo/services-json-ld";
 import { services } from "@/data/services";
+import { estimateProject, formatEstimateUsd } from "@/lib/estimate";
 import { generatePageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -37,12 +38,27 @@ export default async function ServicesPage({
   const t = await getTranslations("services");
   const tNav = await getTranslations("nav");
 
+  const { cost } = estimateProject({
+    mode: "project",
+    type: "webApp",
+    size: "s",
+    addons: [],
+    pace: "standard",
+  });
   const faqItems = [
     { question: t("faq.q1"), answer: t("faq.a1") },
     { question: t("faq.q2"), answer: t("faq.a2") },
     { question: t("faq.q3"), answer: t("faq.a3") },
     { question: t("faq.q4"), answer: t("faq.a4") },
     { question: t("faq.q5"), answer: t("faq.a5") },
+    {
+      question: t("faq.q6"),
+      answer: t("faq.a6", {
+        min: formatEstimateUsd(cost.min, locale),
+        max: formatEstimateUsd(cost.max, locale),
+      }),
+    },
+    { question: t("faq.q7"), answer: t("faq.a7") },
   ];
 
   return (
@@ -74,7 +90,7 @@ export default async function ServicesPage({
         title={t("process.title")}
       />
       <EstimatorSection index="03" />
-      <FAQ />
+      <FAQ items={faqItems} />
       <CtaPanel />
     </>
   );

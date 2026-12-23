@@ -17,7 +17,7 @@ export function Footer() {
         <div className="flex flex-col items-center gap-4 py-6 sm:flex-row sm:justify-between">
           {/* Logo + copyright */}
           <div className="flex items-center gap-3">
-            <Link href="/" aria-label="flux-lab.dev — home">
+            <Link href="/" aria-label={`flux-lab.dev — ${t("nav.home")}`}>
               <Logo size="sm" />
             </Link>
             <span className="text-xs text-gray-500 dark:text-gray-400">

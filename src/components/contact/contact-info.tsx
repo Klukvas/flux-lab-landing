@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui";
-import { CONTACT_EMAIL, CONTACT_LOCATION } from "@/lib/constants";
+import { CONTACT_EMAIL } from "@/lib/constants";
 import { SocialLinks, hasSocialLinks } from "@/components/layout/social-links";
 
 export function ContactInfo() {
@@ -21,7 +21,7 @@ export function ContactInfo() {
       <Card>
         <h3 className="font-semibold text-foreground">{t("location")}</h3>
         <p className="mt-1 text-gray-500 dark:text-gray-400">
-          {CONTACT_LOCATION}
+          {t("city")}
         </p>
       </Card>
 

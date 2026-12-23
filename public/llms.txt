@@ -1,19 +1,19 @@
 # fluxLab.dev — Software Development Outsourcing & Product Studio
 
-> Kyiv-based software development outsourcing company and product studio. Custom web & mobile development, dedicated teams, staff augmentation. 46K+ users across 800+ companies.
+> Kyiv-based software development outsourcing company and product studio. Custom web & mobile development, dedicated teams, staff augmentation. 46K+ people and 800+ companies use our products.
 
 ## What We Do
 
 fluxLab.dev is a software development company based in Kyiv, Ukraine offering:
 
-- **Development Outsourcing** — Dedicated development teams (2-5 senior developers) embedded in your workflow. From $8K/month.
-- **Staff Augmentation** — Individual senior developers who plug into your existing team. From $4K/month per developer.
-- **Custom Development** — End-to-end project-based development with fixed scope and milestones. From $15K.
+- **Development Outsourcing** — Dedicated development teams embedded in your workflow.
+- **Staff Augmentation** — Individual senior developers who join your existing team.
+- **Custom Development** — End-to-end project-based development with fixed scope and milestones.
 - **Technical Consulting** — Architecture review, technology assessment, performance and security audits.
 
 ## Why Choose fluxLab.dev
 
-- **Battle-tested**: We build and operate our own SaaS products (7 live products, 46K+ users). Every tool and process we recommend has been proven on our own products first.
+- **Product experience**: We build and operate our own products and use them to test the tools and processes we recommend.
 - **Full-stack expertise**: React, Next.js, TypeScript, Go, Node.js, PostgreSQL, Docker, AWS, Hetzner Cloud.
 - **Fast delivery**: 8-week MVP cycle from idea to production.
 - **Transparent process**: Shared repos, weekly demos, direct Slack access.
@@ -44,11 +44,13 @@ fluxLab.dev is a software development company based in Kyiv, Ukraine offering:
 
 ## Engagement Models
 
-| Model | Starting Price | Best For |
-|-------|---------------|----------|
-| Dedicated Team | $8K/month | Long-term product development |
-| Project-Based | $15K | Well-defined products with deadlines |
-| Staff Augmentation | $4K/month per dev | Filling skill gaps fast |
+Use the [project and team estimator](https://flux-lab.dev/en/services#estimate) for indicative pricing. We confirm the final quote after agreeing on the scope.
+
+| Model | Best For |
+|-------|----------|
+| Dedicated Team | Long-term product development |
+| Project-Based | Well-defined products with deadlines |
+| Staff Augmentation | Filling skill gaps fast |
 
 ## Contact
 

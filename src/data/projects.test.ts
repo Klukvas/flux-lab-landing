@@ -76,12 +76,14 @@ describe("design concepts", () => {
         { designsIntro?: string } | undefined;
       const designs = (ukProjects[`${project.slug}Designs`] ?? {}) as Record<
         string,
-        { description?: string }
+        { name?: string; description?: string }
       >;
 
       expect(copy?.designsIntro, `${project.slug}.designsIntro`).toBeTruthy();
       expect(Object.keys(designs)).toHaveLength(items.length);
       items.forEach((design, idx) => {
+        expect(designs[idx]?.name, design.name).toMatch(/[а-яіїєґ]/i);
+        expect(designs[idx]?.name).not.toBe(design.name);
         expect(designs[idx]?.description, design.name).toBeTruthy();
       });
     }
@@ -137,6 +139,19 @@ describe("screenshots", () => {
 });
 
 describe("catalog", () => {
+  it("translates English stat values as well as their labels", () => {
+    for (const project of getAllProjects()) {
+      const copy = ukProjects[project.slug] as {
+        catalog?: { statValues?: Record<string, string> };
+      };
+      project.catalog?.stats.forEach(({ value }, index) => {
+        if (/[a-z]{2}/i.test(value)) {
+          expect(copy.catalog?.statValues?.[index], value).toMatch(/[а-яіїєґ]/i);
+        }
+      });
+    }
+  });
+
   it("keeps at most four stickers per card so they fit around it", () => {
     for (const project of getAllProjects()) {
       expect(

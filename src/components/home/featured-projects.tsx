@@ -9,7 +9,8 @@ import { getFeaturedProjects, getLiveProjects } from "@/data/projects";
 export async function FeaturedProjects() {
   const t = await getTranslations("home.featuredProjects");
   const featured = getFeaturedProjects();
-  const rest = getLiveProjects().filter((project) => !project.featured);
+  const live = getLiveProjects();
+  const rest = live.filter((project) => !project.featured);
 
   return (
     <section className="py-16 sm:py-20">
@@ -18,7 +19,7 @@ export async function FeaturedProjects() {
           <SectionHeading
             eyebrow={`01 · ${t("eyebrow")}`}
             title={t("title")}
-            subtitle={t("subtitle")}
+            subtitle={t("subtitle", { count: live.length })}
           />
         </Reveal>
         <Reveal>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SMOOTH_SPRING } from "@/lib/motion";
 import { useScrolledPast } from "./use-scrolled-past";
@@ -7,6 +8,7 @@ import { useScrolledPast } from "./use-scrolled-past";
 const SHOW_AFTER_PX = 400;
 
 export function ScrollToTop() {
+  const t = useTranslations("nav");
   const isVisible = useScrolledPast(SHOW_AFTER_PX);
   const prefersReducedMotion = useReducedMotion();
 
@@ -29,7 +31,7 @@ export function ScrollToTop() {
           transition={SMOOTH_SPRING}
           onClick={scrollToTop}
           className="pressable fixed bottom-22 right-6 z-50 rounded-full bg-foreground p-3 text-background hover:bg-gray-700 dark:hover:bg-gray-100"
-          aria-label="Scroll to top"
+          aria-label={t("scrollToTop")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
