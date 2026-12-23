@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import { ThemedImage } from "./themed-image";
@@ -122,10 +122,9 @@ function ZoomImage({
   readonly onRetry: () => void;
 }) {
   const t = useTranslations("common");
-  const locale = useLocale();
-  const [status, setStatus] = useState<"loading" | "retrying" | "ready" | "error">(
-    "loading",
-  );
+  const [status, setStatus] = useState<
+    "loading" | "retrying" | "ready" | "error"
+  >("loading");
 
   if (status === "error") {
     return (
@@ -140,7 +139,7 @@ function ZoomImage({
             setStatus("retrying");
           }}
         >
-          {locale === "uk" ? "Спробувати ще раз" : "Retry"}
+          {t("retry")}
         </button>
       </div>
     );
@@ -200,7 +199,11 @@ function CloseIcon() {
       strokeWidth={2}
       stroke="currentColor"
     >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M6 18 18 6M6 6l12 12"
+      />
     </svg>
   );
 }
