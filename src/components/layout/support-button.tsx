@@ -55,6 +55,14 @@ export function SupportButton() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
+  // Custom validation replaced the browser's, so focus the first bad field ourselves:
+  // that moves the visitor to it and makes screen readers announce its error.
+  useEffect(() => {
+    panelRef.current
+      ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+      ?.focus();
+  }, [errors]);
+
   function handleToggle() {
     // Reopening after a sent message starts a fresh form; closing leaves the panel as it
     // was, so its content doesn't change while it fades out.
@@ -76,8 +84,19 @@ export function SupportButton() {
       const fieldErrors: Record<string, string> = {};
       for (const issue of result.error.issues) {
         const path = issue.path[0];
-        if (typeof path === "string") {
-          fieldErrors[path] = issue.message;
+        if (typeof path !== "string") continue;
+        if (issue.code === "too_big") {
+          fieldErrors[path] = t("validation.tooLong", {
+            limit: Number(issue.maximum),
+          });
+        } else if (issue.code === "too_small") {
+          fieldErrors[path] = t("validation.tooShort", {
+            limit: Number(issue.minimum),
+          });
+        } else {
+          fieldErrors[path] = t(
+            path === "email" ? "validation.email" : "validation.invalid",
+          );
         }
       }
       setErrors(fieldErrors);
@@ -118,9 +137,10 @@ export function SupportButton() {
         animate={isOpen ? "open" : "closed"}
         variants={panelVariants}
         // The transform origin sits on the button's centre (28px in from the right edge,
-        // 36px below the panel), so scaling reads as coming out of the button itself.
+        // 36px below the panel), so scaling reads as coming out of the button itself. On short
+        // viewports (landscape phones, open keyboard) the panel scrolls instead of clipping.
         className={cn(
-          "fixed bottom-22 right-6 z-50 w-80 origin-[calc(100%-28px)_calc(100%+36px)] rounded-xl border border-gray-200 bg-white p-4 shadow-2xl outline-none dark:border-gray-800 dark:bg-gray-950",
+          "fixed bottom-22 right-6 z-50 max-h-[calc(100dvh-7rem)] w-80 overflow-y-auto overscroll-contain origin-[calc(100%-28px)_calc(100%+36px)] rounded-xl border border-gray-200 bg-white p-4 shadow-2xl outline-none dark:border-gray-800 dark:bg-gray-950",
           !isOpen && "pointer-events-none",
         )}
       >
@@ -164,7 +184,10 @@ export function SupportButton() {
             viewBox="0 0 24 24"
             strokeWidth={1.5}
             stroke="currentColor"
-            className={cn(ICON_CLASS, !isOpen && "-rotate-90 scale-50 opacity-0")}
+            className={cn(
+              ICON_CLASS,
+              !isOpen && "-rotate-90 scale-50 opacity-0",
+            )}
           >
             <path
               strokeLinecap="round"

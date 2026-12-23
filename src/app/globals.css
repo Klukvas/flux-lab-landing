@@ -37,6 +37,7 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-border-input: var(--border-input);
+  --color-placeholder: var(--placeholder);
 
   /* Semantic status */
   --color-success: var(--success);
@@ -93,6 +94,8 @@
   --border-strong: rgba(91, 79, 210, 0.30);
   /* Form field borders: gray-400 meets 3:1 on light and dark surfaces, so no .dark override. */
   --border-input: var(--gray-400);
+  /* Placeholder text: 5.18:1 on the white field, still well below typed gray-900. */
+  --placeholder: #6E6A84;
 
   /* Semantic */
   --success: #52A870;
@@ -130,6 +133,8 @@
   /* Borders — dark mode */
   --border: rgba(123, 110, 246, 0.18);
   --border-strong: rgba(123, 110, 246, 0.32);
+  /* 6.17:1 on the gray-950 field; the shared gray ramp has no step that clears 4.5:1 here. */
+  --placeholder: #8E8AA2;
 
   /* Semantic — dark mode */
   --success: #52A870;

@@ -83,3 +83,24 @@ describe("Ukrainian interface", () => {
     expect(JSON.stringify(uk.home)).not.toMatch(/Без передач/i);
   });
 });
+
+describe("support widget copy", () => {
+  function flatten(tree: object, prefix = ""): Record<string, unknown> {
+    return Object.fromEntries(
+      Object.entries(tree).flatMap(([key, value]) =>
+        typeof value === "object" && value !== null
+          ? Object.entries(flatten(value, `${prefix}${key}.`))
+          : [[`${prefix}${key}`, value]],
+      ),
+    );
+  }
+
+  it("has the same non-empty keys in English and Ukrainian", () => {
+    const enSupport = flatten(en.support);
+    const ukSupport = flatten(uk.support);
+    expect(Object.keys(ukSupport).sort()).toEqual(Object.keys(enSupport).sort());
+    for (const value of [...Object.values(enSupport), ...Object.values(ukSupport)]) {
+      expect(typeof value === "string" && value.trim().length > 0).toBe(true);
+    }
+  });
+});

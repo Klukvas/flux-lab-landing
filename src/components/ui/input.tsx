@@ -43,7 +43,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             [describedBy, error && errorId].filter(Boolean).join(' ') || undefined
           }
           className={cn(
-            'block w-full rounded-md border bg-white px-3 py-2 text-gray-900 placeholder-gray-400 transition-colors focus:outline-none focus:ring-1 dark:bg-gray-950 dark:text-gray-100 dark:placeholder-gray-500',
+            'block w-full rounded-md border bg-white px-3 py-2 text-gray-900 placeholder:text-placeholder transition-colors focus:outline-none focus:ring-1 dark:bg-gray-950 dark:text-gray-100',
             isInvalid
               ? 'border-error focus:border-error focus:ring-error'
               : 'border-border-input focus:border-foreground focus:ring-foreground',
