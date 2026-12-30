@@ -24,7 +24,8 @@ export const applicationFormSchema = z.object({
 
 export type ApplicationFormData = z.infer<typeof applicationFormSchema>;
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+// nginx.conf allows /api/application bodies up to 11m; keep it above this.
+export const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
 const ALLOWED_FILE_TYPES = [
   "application/pdf",
   "application/msword",
