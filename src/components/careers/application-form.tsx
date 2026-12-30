@@ -6,6 +6,7 @@ import { Button, Input, Textarea } from "@/components/ui";
 import { FormSuccess } from "@/components/ui/form-success";
 import {
   applicationFormSchema,
+  MAX_FILE_SIZE,
   validateResumeFile,
   type ApplicationFormData,
 } from "@/lib/validation";
@@ -26,6 +27,9 @@ export function ApplicationForm({ defaultPosition }: ApplicationFormProps) {
   // Seconds from seeing the form to sending it travel with the application:
   // a cover letter "written" in three seconds points at an auto-apply script.
   const openedAt = useRef(Date.now());
+  const resumeTooLarge = t("resumeTooLarge", {
+    size: MAX_FILE_SIZE / (1024 * 1024),
+  });
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -53,6 +57,8 @@ export function ApplicationForm({ defaultPosition }: ApplicationFormProps) {
     const file = formData.get("resume") as File | null;
     if (!file || file.size === 0) {
       fieldErrors.resume = t("resumeRequired");
+    } else if (file.size > MAX_FILE_SIZE) {
+      fieldErrors.resume = resumeTooLarge;
     } else {
       const fileValidation = validateResumeFile(file);
       if (!fileValidation.valid) {
@@ -75,6 +81,14 @@ export function ApplicationForm({ defaultPosition }: ApplicationFormProps) {
           secondsOnForm: Math.round((Date.now() - openedAt.current) / 1000),
         }),
       });
+
+      // nginx rejects an oversized body before the app sees it; keep the
+      // form and the applicant's input so they can pick a smaller file.
+      if (response.status === 413) {
+        setErrors({ resume: resumeTooLarge });
+        setStatus("idle");
+        return;
+      }
 
       if (!response.ok) {
         throw new Error("Request failed");
@@ -129,10 +143,14 @@ export function ApplicationForm({ defaultPosition }: ApplicationFormProps) {
           type="file"
           accept=".pdf,.doc,.docx"
           required
+          aria-invalid={errors.resume ? true : undefined}
+          aria-describedby={errors.resume ? "resume-error" : undefined}
           className="block w-full rounded-md border border-border-input bg-white px-3 py-2 text-sm text-gray-900 file:mr-3 file:rounded-md file:border-0 file:bg-brand file:px-3 file:py-1 file:text-sm file:font-medium file:text-white hover:file:bg-brand-dark dark:bg-gray-950 dark:text-gray-100"
         />
         {errors.resume && (
-          <p className="text-sm text-error">{errors.resume}</p>
+          <p id="resume-error" role="alert" className="text-sm text-error">
+            {errors.resume}
+          </p>
         )}
       </div>
       <Textarea
